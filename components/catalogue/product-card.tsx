@@ -1,13 +1,14 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { Plus, Check } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import type { ProductListItem } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { useQuoteCart } from '@/components/quote/quote-cart-provider'
 import { storageUrl } from '@/lib/api'
-import { AVAILABILITY_LABELS, formatPrice } from '@/lib/site'
+import { AVAILABILITY_CLASSES, formatPrice } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const FALLBACK_IMAGE = '/images/cuisine-1.jpg'
@@ -16,7 +17,9 @@ export function ProductCard({ product }: { product: ProductListItem }) {
   const { addItem, items } = useQuoteCart()
   const inCart = items.some((i) => i.product_id === product.id)
   const image = storageUrl(product.primary_image?.path) ?? FALLBACK_IMAGE
-  const availability = AVAILABILITY_LABELS[product.availability]
+  const t = useTranslations('Product')
+  const tCommon = useTranslations('Common')
+  const tAvailability = useTranslations('Availability')
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg">
@@ -33,7 +36,7 @@ export function ProductCard({ product }: { product: ProductListItem }) {
         />
         {product.is_featured && (
           <span className="absolute left-3 top-3 rounded-full bg-orange px-2.5 py-1 text-xs font-semibold text-orange-foreground">
-            Coup de cœur
+            {t('favorite')}
           </span>
         )}
         {product.brand?.name && (
@@ -54,16 +57,18 @@ export function ProductCard({ product }: { product: ProductListItem }) {
             {product.name}
           </h3>
         </Link>
-        <span className="mt-1 text-xs text-muted-foreground">Réf. {product.reference}</span>
+        <span className="mt-1 text-xs text-muted-foreground">
+          {tCommon('reference', { reference: product.reference })}
+        </span>
 
         <div className="mt-2">
           <span
             className={cn(
               'inline-block rounded-full px-2 py-0.5 text-xs font-medium',
-              availability.className,
+              AVAILABILITY_CLASSES[product.availability],
             )}
           >
-            {availability.label}
+            {tAvailability(product.availability)}
           </span>
         </div>
 
@@ -72,7 +77,7 @@ export function ProductCard({ product }: { product: ProductListItem }) {
             {formatPrice(product.price_fcfa) ? (
               <span className="font-semibold text-navy">{formatPrice(product.price_fcfa)}</span>
             ) : (
-              <span className="text-muted-foreground">Prix sur demande</span>
+              <span className="text-muted-foreground">{tCommon('priceOnRequest')}</span>
             )}
           </div>
           <Button
@@ -90,7 +95,7 @@ export function ProductCard({ product }: { product: ProductListItem }) {
             className="shrink-0"
           >
             {inCart ? <Check className="size-4" /> : <Plus className="size-4" />}
-            {inCart ? 'Ajouté' : 'Devis'}
+            {inCart ? t('added') : t('quote')}
           </Button>
         </div>
       </div>

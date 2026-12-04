@@ -1,8 +1,8 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
+import { useTranslations } from 'next-intl'
+import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { Menu, MessageCircle, Search, ShoppingCart, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -13,6 +13,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion'
 import { MegaMenu } from './mega-menu'
+import { LanguageSwitcher } from './language-switcher'
 import { useQuoteCart } from '@/components/quote/quote-cart-provider'
 import { QuoteCartDrawer } from '@/components/quote/quote-cart-drawer'
 import { NAV_LINKS } from '@/lib/site'
@@ -37,6 +38,9 @@ export function HeaderClient({
   const router = useRouter()
   const pathname = usePathname()
   const { count, setOpen } = useQuoteCart()
+  const t = useTranslations('Header')
+  const tNav = useTranslations('Nav')
+  const tCommon = useTranslations('Common')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -61,11 +65,11 @@ export function HeaderClient({
       )}
     >
       <div className="container-ameg flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
-        <Link href="/" aria-label="Accueil AMEG International" className="shrink-0">
+        <Link href="/" aria-label={t('homeAria')} className="shrink-0">
           {logo}
         </Link>
 
-      <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
+      <nav className="hidden items-center gap-7 lg:flex" aria-label={t('mainNav')}>
         <Link
           href="/"
           className={cn(
@@ -73,10 +77,10 @@ export function HeaderClient({
             pathname === '/' ? 'text-turquoise' : 'text-navy',
           )}
         >
-          Accueil
+          {tNav('home')}
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label={t('mainNav')}>
           <MegaMenu categories={categories} />
           {SECONDARY_LINKS.map((link) => (
             <Link
@@ -87,7 +91,7 @@ export function HeaderClient({
                 pathname.startsWith(link.href) ? 'text-turquoise' : 'text-navy',
               )}
             >
-              {link.label}
+              {tNav(link.key)}
             </Link>
           ))}
         </nav>
@@ -96,7 +100,7 @@ export function HeaderClient({
         <div className="flex items-center gap-1 sm:gap-2">
           <button
             type="button"
-            aria-label="Rechercher"
+            aria-label={t('search')}
             onClick={() => setSearchOpen((v) => !v)}
             className="flex size-9 items-center justify-center rounded-lg text-navy transition-colors hover:bg-muted"
           >
@@ -107,7 +111,7 @@ export function HeaderClient({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Contacter sur WhatsApp"
+            aria-label={t('whatsappAria')}
             className="hidden size-9 items-center justify-center rounded-lg text-turquoise transition-colors hover:bg-accent sm:flex"
           >
             <MessageCircle className="size-5" />
@@ -115,7 +119,7 @@ export function HeaderClient({
 
           <button
             type="button"
-            aria-label={`Panier de devis, ${count} article${count > 1 ? 's' : ''}`}
+            aria-label={t('cartAria', { count })}
             onClick={() => setOpen(true)}
             className="relative flex size-9 items-center justify-center rounded-lg text-navy transition-colors hover:bg-muted"
           >
@@ -128,7 +132,7 @@ export function HeaderClient({
           </button>
 
           <Button variant="cta" size="lg2" className="ml-1 hidden md:inline-flex" render={<Link href="/devis" />}>
-            Demander un devis
+            {tCommon('requestQuote')}
           </Button>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -136,7 +140,7 @@ export function HeaderClient({
               render={
                 <button
                   type="button"
-                  aria-label="Ouvrir le menu"
+                  aria-label={t('openMenu')}
                   className="flex size-9 items-center justify-center rounded-lg text-navy hover:bg-muted lg:hidden"
                 />
               }
@@ -144,14 +148,14 @@ export function HeaderClient({
               <Menu className="size-6" />
             </SheetTrigger>
             <SheetContent side="right" className="w-full max-w-sm overflow-y-auto p-0">
-              <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
+              <SheetTitle className="sr-only">{t('menuTitle')}</SheetTitle>
               <div className="flex flex-col p-6">
                 <form onSubmit={submitSearch} className="relative mb-4">
                   <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Rechercher un équipement..."
+                    placeholder={t('mobileSearchPlaceholder')}
                     className="h-11 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm outline-none focus:border-turquoise"
                   />
                 </form>
@@ -159,7 +163,7 @@ export function HeaderClient({
                 <Accordion>
                   <AccordionItem value="catalogue">
                     <AccordionTrigger className="text-base font-semibold text-navy">
-                      Catalogue
+                      {tNav('catalogue')}
                     </AccordionTrigger>
                     <AccordionContent>
                       <ul className="flex flex-col gap-2 pb-2">
@@ -179,7 +183,7 @@ export function HeaderClient({
                   </AccordionItem>
                 </Accordion>
 
-                <nav className="mt-2 flex flex-col divide-y" aria-label="Navigation mobile">
+                <nav className="mt-2 flex flex-col divide-y" aria-label={t('mobileNav')}>
                 <Link
                   href="/"
                   onClick={() => setMobileOpen(false)}
@@ -188,9 +192,9 @@ export function HeaderClient({
                     pathname === '/' ? 'text-turquoise font-semibold' : 'text-navy',
                   )}
                 >
-                  Accueil
+                  {tNav('home')}
                 </Link>
-                <nav className="mt-2 flex flex-col divide-y" aria-label="Navigation mobile">
+                <nav className="mt-2 flex flex-col divide-y" aria-label={t('mobileNav')}>
                   {SECONDARY_LINKS.map((link) => (
                     <Link
                       key={link.href}
@@ -198,14 +202,16 @@ export function HeaderClient({
                       onClick={() => setMobileOpen(false)}
                       className="py-3 text-base font-medium text-navy hover:text-turquoise"
                     >
-                      {link.label}
+                      {tNav(link.key)}
                     </Link>
                   ))}
                 </nav>
                 </nav>
 
-                <Button variant="cta" size="xl" className="mt-6" render={<Link href="/devis" />} onClick={() => setMobileOpen(false)}>
-                  Demander un devis
+                <LanguageSwitcher variant="panel" className="mt-6" />
+
+                <Button variant="cta" size="xl" className="mt-4" render={<Link href="/devis" />} onClick={() => setMobileOpen(false)}>
+                  {tCommon('requestQuote')}
                 </Button>
               </div>
             </SheetContent>
@@ -221,10 +227,10 @@ export function HeaderClient({
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un produit, une référence, une marque..."
+              placeholder={t('searchPlaceholder')}
               className="h-9 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
             />
-            <button type="button" aria-label="Fermer la recherche" onClick={() => setSearchOpen(false)}>
+            <button type="button" aria-label={t('closeSearch')} onClick={() => setSearchOpen(false)}>
               <X className="size-5 text-muted-foreground hover:text-navy" />
             </button>
           </form>

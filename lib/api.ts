@@ -15,6 +15,7 @@ import {
   DEMO_SERVICES,
 } from './demo-data'
 import { CATEGORY_TAXONOMY } from './site'
+import { routing } from '@/i18n/routing'
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? ''
 export const API_ROOT = API_URL.replace(/\/api\/?$/, '')
@@ -30,6 +31,17 @@ export function storageUrl(path?: string | null): string | null {
   if (path.startsWith('/')) return path
   if (!API_ROOT) return `/${path.replace(/^\/+/, '')}`
   return `${API_ROOT}/storage/${path.replace(/^\/+/, '')}`
+}
+
+/**
+ * Ajoute ?lang=en aux appels API quand le visiteur est en anglais.
+ * Le français (langue source) n'ajoute rien : mêmes URL et même cache qu'avant.
+ * Le backend renvoie alors les textes traduits (repli sur le français si une
+ * traduction n'existe pas encore).
+ */
+export function withLang(path: string, locale?: string): string {
+  if (!locale || locale === routing.defaultLocale) return path
+  return `${path}${path.includes('?') ? '&' : '?'}lang=${encodeURIComponent(locale)}`
 }
 
 type FetchOptions = {
@@ -56,13 +68,13 @@ export async function getSettings(): Promise<Settings | null> {
   return apiGet<Settings>('/settings', { revalidate: 3600, tags: ['settings'] })
 }
 
-export async function getCategories(): Promise<Category[]> {
-  const data = await apiGet<Category[]>('/categories', { tags: ['categories'] })
+export async function getCategories(locale?: string): Promise<Category[]> {
+  const data = await apiGet<Category[]>(withLang('/categories', locale), { tags: ['categories'] })
   return data && data.length > 0 ? data : CATEGORY_TAXONOMY
 }
 
-export async function getCategory(slug: string): Promise<Category | null> {
-  return apiGet<Category>(`/categories/${slug}`, { tags: ['categories'] })
+export async function getCategory(slug: string, locale?: string): Promise<Category | null> {
+  return apiGet<Category>(withLang(`/categories/${slug}`, locale), { tags: ['categories'] })
 }
 
 export async function getBrands(): Promise<Brand[]> {
@@ -93,16 +105,19 @@ function buildQuery(params: ProductQuery): string {
   return str ? `?${str}` : ''
 }
 
-export async function getProducts(params: ProductQuery = {}): Promise<Paginated<ProductListItem> | null> {
-  const live = await apiGet<Paginated<ProductListItem>>(`/products${buildQuery(params)}`, {
+export async function getProducts(
+  params: ProductQuery = {},
+  locale?: string,
+): Promise<Paginated<ProductListItem> | null> {
+  const live = await apiGet<Paginated<ProductListItem>>(withLang(`/products${buildQuery(params)}`, locale), {
     revalidate: 120,
   })
   if (live) return live
   return demoProducts(params)
 }
 
-export async function getProduct(slug: string): Promise<ProductDetailResponse | null> {
-  const live = await apiGet<ProductDetailResponse>(`/products/${slug}`, { revalidate: 120 })
+export async function getProduct(slug: string, locale?: string): Promise<ProductDetailResponse | null> {
+  const live = await apiGet<ProductDetailResponse>(withLang(`/products/${slug}`, locale), { revalidate: 120 })
   if (live) return live
   const product = DEMO_PRODUCTS.find((p) => p.slug === slug)
   if (!product) return null
@@ -160,18 +175,18 @@ function demoProducts(params: ProductQuery): Paginated<ProductListItem> {
   }
 }
 
-export async function getServices(): Promise<Service[]> {
-  const data = await apiGet<Service[]>('/services', { tags: ['services'] })
+export async function getServices(locale?: string): Promise<Service[]> {
+  const data = await apiGet<Service[]>(withLang('/services', locale), { tags: ['services'] })
   return data && data.length > 0 ? data : DEMO_SERVICES
 }
 
-export async function getService(slug: string): Promise<Service | null> {
-  return apiGet<Service>(`/services/${slug}`, { tags: ['services'] })
+export async function getService(slug: string, locale?: string): Promise<Service | null> {
+  return apiGet<Service>(withLang(`/services/${slug}`, locale), { tags: ['services'] })
 }
 
-export async function getRealisations(sector?: string): Promise<Realisation[]> {
+export async function getRealisations(sector?: string, locale?: string): Promise<Realisation[]> {
   const query = sector && sector !== 'all' ? `?sector=${sector}` : ''
-  const data = await apiGet<Realisation[] | { data: Realisation[] }>(`/realisations${query}`, {
+  const data = await apiGet<Realisation[] | { data: Realisation[] }>(withLang(`/realisations${query}`, locale), {
     tags: ['realisations'],
   })
   const list = data ? (Array.isArray(data) ? data : (data.data ?? [])) : []
@@ -212,13 +227,13 @@ export class ApiError extends Error {
   }
 }
 
-async function apiPost<T>(path: string, body: unknown): Promise<T> {
+async function apiPost<T>(path: string, body: unknown, locale?: string): Promise<T> {
   // Récupère (ou rafraîchit) le cookie CSRF avant chaque envoi.
   await ensureCsrfCookie()
 
   const isFormData = body instanceof FormData
 
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${API_URL}${withLang(path, locale)}`, {
     method: 'POST',
     credentials: 'include',
     headers: {
@@ -248,8 +263,8 @@ export interface QuoteRequestPayload {
   items: { product_id: number; quantity?: number }[]
 }
 
-export async function submitQuoteRequest(payload: QuoteRequestPayload) {
-  return apiPost('/quote-requests', payload)
+export async function submitQuoteRequest(payload: QuoteRequestPayload, locale?: string) {
+  return apiPost('/quote-requests', payload, locale)
 }
 
 export interface ProjectStudyRequestPayload {
@@ -265,7 +280,7 @@ export interface ProjectStudyRequestPayload {
   documents?: File[]
 }
 
-export async function submitProjectStudyRequest(payload: ProjectStudyRequestPayload) {
+export async function submitProjectStudyRequest(payload: ProjectStudyRequestPayload, locale?: string) {
   const formData = new FormData()
   Object.entries(payload).forEach(([key, value]) => {
     if (key === 'documents' || value === undefined || value === null) return
@@ -273,7 +288,7 @@ export async function submitProjectStudyRequest(payload: ProjectStudyRequestPayl
   })
   payload.documents?.forEach((file) => formData.append('documents[]', file))
 
-  return apiPost('/project-study-requests', formData)
+  return apiPost('/project-study-requests', formData, locale)
 }
 
 export interface ContactMessagePayload {
@@ -284,8 +299,8 @@ export interface ContactMessagePayload {
   message: string
 }
 
-export async function submitContactMessage(payload: ContactMessagePayload) {
-  return apiPost('/contact-messages', payload)
+export async function submitContactMessage(payload: ContactMessagePayload, locale?: string) {
+  return apiPost('/contact-messages', payload, locale)
 }
 
 // Normalise la pagination : gère à la fois {data, meta:{...}} et le format

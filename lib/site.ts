@@ -1,9 +1,10 @@
 import type { Availability, Category, Settings } from './types'
 
-export const AVAILABILITY_LABELS: Record<Availability, { label: string; className: string }> = {
-  en_stock: { label: 'En stock', className: 'bg-turquoise/15 text-turquoise' },
-  sur_commande: { label: 'Sur commande', className: 'bg-orange/15 text-orange' },
-  rupture: { label: 'Rupture', className: 'bg-destructive/10 text-destructive' },
+/** Couleurs des badges de disponibilité. Les libellés sont dans messages/*.json (clé « Availability »). */
+export const AVAILABILITY_CLASSES: Record<Availability, string> = {
+  en_stock: 'bg-turquoise/15 text-turquoise',
+  sur_commande: 'bg-orange/15 text-orange',
+  rupture: 'bg-destructive/10 text-destructive',
 }
 
 /** Sensible defaults used only when the backend `/settings` endpoint is unreachable. */
@@ -203,63 +204,44 @@ export const CATEGORY_TAXONOMY: Category[] = [
   },
 ]
 
-export const SECTORS: { value: string; label: string }[] = [
-  { value: 'all', label: 'Tous les secteurs' },
-  { value: 'hotels', label: 'Hôtels' },
-  { value: 'restaurants', label: 'Restaurants' },
-  { value: 'fast_foods', label: 'Fast-foods' },
-  { value: 'boulangeries', label: 'Boulangeries' },
-  { value: 'patisseries', label: 'Pâtisseries' },
-  { value: 'collectivites', label: 'Collectivités' },
-]
+// ---------------------------------------------------------------------------
+// Les textes affichés (libellés, descriptions, témoignages...) sont dans
+// messages/fr.json et messages/en.json. Ici on ne garde que la structure.
+// ---------------------------------------------------------------------------
 
+/** Secteurs des réalisations (valeurs de l'API). Libellés : messages → « Sectors ». */
+export const SECTOR_VALUES = [
+  'all',
+  'hotels',
+  'restaurants',
+  'fast_foods',
+  'boulangeries',
+  'patisseries',
+  'collectivites',
+] as const
+
+export type SectorValue = (typeof SECTOR_VALUES)[number]
+
+export function isSectorValue(value: unknown): value is SectorValue {
+  return typeof value === 'string' && (SECTOR_VALUES as readonly string[]).includes(value)
+}
+
+/** Liens du menu principal. Libellés : messages → « Nav ». */
 export const NAV_LINKS = [
-  { href: '/catalogue', label: 'Catalogue' },
-  { href: '/services', label: 'Services' },
-  { href: '/realisations', label: 'Réalisations' },
-  { href: '/a-propos', label: 'À propos' },
-  { href: '/contact', label: 'Contact' },
-]
+  { href: '/catalogue', key: 'catalogue' },
+  { href: '/services', key: 'services' },
+  { href: '/realisations', key: 'realisations' },
+  { href: '/a-propos', key: 'about' },
+  { href: '/contact', key: 'contact' },
+] as const
 
+/** Chiffres clés. Libellés : messages → « Stats ». */
 export const HOME_STATS = [
-  { value: 10, suffix: '+', label: "Années d'expérience" },
-  { value: 100, suffix: '+', label: 'Projets réalisés' },
-  { value: 50, suffix: '+', label: 'Marques partenaires' },
-  { value: 6, suffix: '', label: 'Pays desservis' },
-]
-
-export const WHY_US = [
-  {
-    icon: 'ClipboardCheck',
-    title: 'Étude & conception',
-    description: "Nous étudions vos plans et concevons l'implantation optimale de votre cuisine.",
-  },
-  {
-    icon: 'Truck',
-    title: 'Livraison & installation',
-    description: 'Livraison sur site et installation par nos techniciens certifiés partout en région.',
-  },
-  {
-    icon: 'Wrench',
-    title: 'Maintenance & SAV',
-    description: 'Contrats de maintenance et pièces détachées pour prolonger la vie de vos équipements.',
-  },
-  {
-    icon: 'BadgeCheck',
-    title: 'Marques certifiées',
-    description: 'Uniquement des équipements de marques reconnues, garantis et conformes aux normes.',
-  },
-  {
-    icon: 'Users',
-    title: 'Conseil expert',
-    description: 'Des conseillers spécialisés CHR vous guident vers les bons choix techniques.',
-  },
-  {
-    icon: 'Coins',
-    title: 'Meilleur rapport qualité-prix',
-    description: 'Des tarifs négociés directement auprès des fabricants pour tous les budgets.',
-  },
-]
+  { value: 10, suffix: '+', key: 'years' },
+  { value: 100, suffix: '+', key: 'projects' },
+  { value: 50, suffix: '+', key: 'brands' },
+  { value: 6, suffix: '', key: 'countries' },
+] as const
 
 export const PARTNERS = [
   'Rational',
@@ -272,35 +254,18 @@ export const PARTNERS = [
   'Winterhalter',
 ]
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "AMEG a équipé notre cuisine centrale de A à Z. Étude sérieuse, matériel de qualité et installation impeccable.",
-    author: 'Mariama Diallo',
-    role: 'Directrice, Groupe Hôtelier',
-  },
-  {
-    quote:
-      'Un accompagnement de bout en bout pour notre boulangerie. Les fours livrés sont exactement ce qu\'il nous fallait.',
-    author: 'Ibrahima Sow',
-    role: 'Gérant Boulangerie',
-  },
-  {
-    quote:
-      'Réactifs sur le SAV et de bon conseil sur le froid professionnel. Un partenaire de confiance.',
-    author: 'Awa Ndiaye',
-    role: 'Cheffe de cuisine',
-  },
-]
+/** Témoignages. Contenu : messages → « Testimonials.items ». */
+export const TESTIMONIAL_KEYS = ['t1', 't2', 't3'] as const
 
+/** Cartes « Secteurs d'activité » de l'accueil. Textes : messages → « SectorCards ». */
 export const SECTOR_CARDS = [
-  { key: 'hotels', label: 'Hôtels', image: '/images/cuisine-2.jpg', description: 'Cuisines centrales, room service, buffets et blanchisserie.' },
-  { key: 'restaurants', label: 'Restaurants', image: '/images/cuisine-1.jpg', description: 'Lignes de cuisson, froid et laverie sur-mesure.' },
-  { key: 'fast_foods', label: 'Fast-foods', image: '/images/fours.jpg', description: 'Snacking, grills et équipements haute cadence.' },
-  { key: 'boulangeries', label: 'Boulangeries & Pâtisseries', image: '/images/hero-accueil-1.jpg', description: 'Fours, pétrins et chambres de pousse professionnels.' },
-  { key: 'collectivites', label: 'Collectivités', image: '/images/labo.jpg', description: 'Restauration collective haute capacité et hygiène.' },
-  { key: 'bars', label: 'Bars & Cafés', image: '/images/bar-1.jpg', description: 'Comptoirs, machines à café et réfrigération de bar.' },
-]
+  { key: 'hotels', image: '/images/cuisine-2.jpg' },
+  { key: 'restaurants', image: '/images/cuisine-1.jpg' },
+  { key: 'fast_foods', image: '/images/fours.jpg' },
+  { key: 'boulangeries', image: '/images/hero-accueil-1.jpg' },
+  { key: 'collectivites', image: '/images/labo.jpg' },
+  { key: 'bars', image: '/images/bar-1.jpg' },
+] as const
 
 export const CATEGORY_IMAGES: Record<string, string> = {
   'equipements-de-cuisson': '/images/categories/equipements-de-cuisson.jpg',

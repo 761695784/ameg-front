@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { Quote, Star } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Reveal } from '@/components/ui/reveal'
 import { SectionHeading } from './section-heading'
 import { cn } from '@/lib/utils'
@@ -16,8 +17,8 @@ export interface PartnerLogo {
 }
 
 export function TestimonialsSection({
-  eyebrow = 'Témoignages',
-  title = 'Ils nous font confiance',
+  eyebrow,
+  title,
   testimonials,
   partners,
   className,
@@ -28,10 +29,11 @@ export function TestimonialsSection({
   partners?: PartnerLogo[]
   className?: string
 }) {
+  const t = useTranslations('Testimonials')
   return (
     <section className={cn('bg-secondary/50 py-16 md:py-24', className)}>
       <div className="container-ameg">
-        <SectionHeading eyebrow={eyebrow} title={title} className="mb-10" />
+        <SectionHeading eyebrow={eyebrow ?? t('eyebrow')} title={title ?? t('title')} className="mb-10" />
 
         {partners && partners.length > 0 && (
           <div className="relative mb-14 overflow-hidden">

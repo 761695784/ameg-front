@@ -1,4 +1,5 @@
 import { User } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Reveal } from '@/components/ui/reveal'
 import { SectionHeading } from './section-heading'
@@ -12,9 +13,9 @@ export interface TeamMember {
 }
 
 export function TeamSection({
-  eyebrow = 'Notre équipe',
-  title = "Des experts à votre service",
-  description = "Une équipe pluridisciplinaire qui connaît les contraintes du terrain et vous accompagne à chaque étape.",
+  eyebrow,
+  title,
+  description,
   members,
   className,
 }:
@@ -25,10 +26,16 @@ export function TeamSection({
   members: TeamMember[]
   className?: string
 }) {
+  const t = useTranslations('Team')
   return (
     <section className={cn('bg-background py-16 md:py-24', className)}>
       <div className="container-ameg">
-        <SectionHeading eyebrow={eyebrow} title={title} description={description} className="mb-12" />
+        <SectionHeading
+          eyebrow={eyebrow ?? t('eyebrow')}
+          title={title ?? t('title')}
+          description={description ?? t('description')}
+          className="mb-12"
+        />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {members.map((member, i) => (
             <Reveal key={member.name} delay={i * 0.05}>

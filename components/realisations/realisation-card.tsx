@@ -1,15 +1,18 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { MapPin, ArrowUpRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import type { Realisation } from '@/lib/types'
 import { storageUrl } from '@/lib/api'
-import { SECTORS } from '@/lib/site'
+import { isSectorValue } from '@/lib/site'
 
 const FALLBACK = '/images/cuisine-2.jpg'
 
 export function RealisationCard({ realisation }: { realisation: Realisation }) {
   const image = storageUrl(realisation.cover_image) ?? FALLBACK
-  const sectorLabel = SECTORS.find((s) => s.value === realisation.sector)?.label
+  const t = useTranslations('Realisations')
+  const tSectors = useTranslations('Sectors')
+  const sectorLabel = isSectorValue(realisation.sector) ? tSectors(realisation.sector) : undefined
 
   return (
     <Link
@@ -46,7 +49,7 @@ export function RealisationCard({ realisation }: { realisation: Realisation }) {
           </p>
         )}
         <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-navy">
-          Voir le projet <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          {t('viewProject')} <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
     </Link>

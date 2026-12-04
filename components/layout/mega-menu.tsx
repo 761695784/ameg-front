@@ -1,7 +1,8 @@
 'use client'
 
-import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import { useRef, useState } from 'react'
 import type { Category } from '@/lib/types'
@@ -9,6 +10,8 @@ import { cn } from '@/lib/utils'
 
 export function MegaMenu({ categories }: { categories: Category[] }) {
   const [open, setOpen] = useState(false)
+  const t = useTranslations('MegaMenu')
+  const tNav = useTranslations('Nav')
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   function openMenu() {
@@ -36,7 +39,7 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
         )}
         aria-expanded={open}
       >
-        Catalogue
+        {tNav('catalogue')}
         <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} />
       </Link>
 
@@ -76,13 +79,13 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
             </div>
             <div className="flex shrink-0 items-center justify-between border-t bg-secondary/60 px-6 py-3">
               <p className="text-sm text-muted-foreground">
-                Plus de 500 références disponibles pour votre établissement.
+                {t('footer')}
               </p>
               <Link
                 href="/catalogue"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-orange hover:gap-2 transition-all"
               >
-                Voir tout le catalogue <ArrowRight className="size-4" />
+                {t('seeAll')} <ArrowRight className="size-4" />
               </Link>
             </div>
           </div>

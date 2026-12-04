@@ -1,13 +1,16 @@
 'use client'
 
-import { useRouter, useSearchParams } from 'next/navigation'
-import { SECTORS } from '@/lib/site'
+import { useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { useRouter } from '@/i18n/navigation'
+import { SECTOR_VALUES } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export function SectorTabs() {
   const router = useRouter()
   const params = useSearchParams()
   const active = params.get('sector') ?? 'all'
+  const t = useTranslations('Sectors')
 
   function select(value: string) {
     const search = new URLSearchParams()
@@ -18,19 +21,19 @@ export function SectorTabs() {
 
   return (
     <div className="flex flex-wrap justify-center gap-2">
-      {SECTORS.map((sector) => (
+      {SECTOR_VALUES.map((sector) => (
         <button
-          key={sector.value}
+          key={sector}
           type="button"
-          onClick={() => select(sector.value)}
+          onClick={() => select(sector)}
           className={cn(
             'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
-            active === sector.value
+            active === sector
               ? 'border-navy bg-navy text-white'
               : 'border-border bg-card text-muted-foreground hover:border-navy/40 hover:text-navy',
           )}
         >
-          {sector.label}
+          {t(sector)}
         </button>
       ))}
     </div>

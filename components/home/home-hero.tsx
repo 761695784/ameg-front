@@ -2,27 +2,22 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowRight, PhoneCall } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 
+// Textes alternatifs : messages → Home.hero.slideXAlt
 const slides = [
-  {
-    src: '/images/hero-accueil-1.jpg',
-    alt: 'Laboratoire de pâtisserie professionnel équipé par AMEG',
-  },
-  {
-    src: '/images/hero-accueil-3.jpg',
-    alt: 'Cuisine centrale professionnelle en inox',
-  },
-  {
-    src: '/images/hero-accueil-2.jpg',
-    alt: 'Ligne de cuisson professionnelle en acier inoxydable',
-  },
-]
+  { src: '/images/hero-accueil-1.jpg', altKey: 'slide1Alt' },
+  { src: '/images/hero-accueil-3.jpg', altKey: 'slide2Alt' },
+  { src: '/images/hero-accueil-2.jpg', altKey: 'slide3Alt' },
+] as const
 
 export function HomeHero() {
   const [active, setActive] = useState(0)
+  const t = useTranslations('Home.hero')
+  const tCommon = useTranslations('Common')
 
   useEffect(() => {
     const id = setInterval(() => setActive((p) => (p + 1) % slides.length), 6000)
@@ -40,7 +35,7 @@ export function HomeHero() {
         >
           <Image
             src={s.src || "/placeholder.svg"}
-            alt={s.alt}
+            alt={t(s.altKey)}
             fill
             priority={i === 0}
             sizes="100vw"
@@ -59,15 +54,14 @@ export function HomeHero() {
           </span> */}
 
           <h1 className="text-pretty text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-            Équipez votre cuisine professionnelle avec les meilleures marques
+            {t('title')}
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-white/80">
-            AMEG International conçoit, fournit et installe des équipements de cuisine professionnelle
-            pour les restaurants, hôtels, collectivités et boulangeries en Afrique de l&apos;Ouest.
+            {t('subtitle')}
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button size="xl" variant="cta" render={<Link href="/catalogue" />}>
-              Découvrir le catalogue <ArrowRight className="size-5" />
+              {t('ctaCatalogue')} <ArrowRight className="size-5" />
             </Button>
             <Button
               size="xl"
@@ -75,7 +69,7 @@ export function HomeHero() {
               className="border-white/30 bg-white/5 text-white hover:bg-white/15 hover:text-white"
               render={<Link href="/etude-de-projet" />}
             >
-              <PhoneCall className="size-5" /> Étude de projet gratuite
+              <PhoneCall className="size-5" /> {t('ctaStudy')}
             </Button>
           </div>
         </div>
@@ -86,7 +80,7 @@ export function HomeHero() {
               key={s.src}
               type="button"
               onClick={() => setActive(i)}
-              aria-label={`Voir l'image ${i + 1}`}
+              aria-label={tCommon('viewImage', { index: i + 1 })}
               className="h-1.5 rounded-full transition-all"
               style={{
                 width: i === active ? 40 : 16,

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Check, Minus, Plus, ShoppingCart } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import type { ProductDetail } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { useQuoteCart } from '@/components/quote/quote-cart-provider'
@@ -10,6 +11,8 @@ import { storageUrl } from '@/lib/api'
 export function AddToQuote({ product }: { product: ProductDetail }) {
   const { addItem, items } = useQuoteCart()
   const [qty, setQty] = useState(1)
+  const t = useTranslations('Product')
+  const tCommon = useTranslations('Common')
   const inCart = items.some((i) => i.product_id === product.id)
 
   const image =
@@ -20,7 +23,7 @@ export function AddToQuote({ product }: { product: ProductDetail }) {
       <div className="flex h-12 items-center rounded-xl border border-border">
         <button
           type="button"
-          aria-label="Diminuer la quantité"
+          aria-label={tCommon('decreaseQty')}
           onClick={() => setQty((q) => Math.max(1, q - 1))}
           className="flex size-12 items-center justify-center text-navy transition-colors hover:bg-muted rounded-l-xl"
         >
@@ -31,7 +34,7 @@ export function AddToQuote({ product }: { product: ProductDetail }) {
         </span>
         <button
           type="button"
-          aria-label="Augmenter la quantité"
+          aria-label={tCommon('increaseQty')}
           onClick={() => setQty((q) => q + 1)}
           className="flex size-12 items-center justify-center text-navy transition-colors hover:bg-muted rounded-r-xl"
         >
@@ -57,7 +60,7 @@ export function AddToQuote({ product }: { product: ProductDetail }) {
         }
       >
         {inCart ? <Check className="size-5" /> : <ShoppingCart className="size-5" />}
-        {inCart ? 'Ajouté au devis' : 'Ajouter au devis'}
+        {inCart ? t('addedToQuote') : t('addToQuote')}
       </Button>
     </div>
   )

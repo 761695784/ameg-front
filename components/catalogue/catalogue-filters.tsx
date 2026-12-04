@@ -3,22 +3,21 @@
 import { useCallback, useMemo, useState } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Search, SlidersHorizontal, X } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import type { Brand, Category } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-const AVAILABILITY = [
-  { value: 'en_stock', label: 'En stock' },
-  { value: 'sur_commande', label: 'Sur commande' },
-]
+// Libellés : messages → Availability / Filters.sorts
+const AVAILABILITY = ['en_stock', 'sur_commande'] as const
 
 const SORTS = [
-  { value: '', label: 'Pertinence' },
-  { value: 'recent', label: 'Plus récents' },
-  { value: 'price_asc', label: 'Prix croissant' },
-  { value: 'price_desc', label: 'Prix décroissant' },
-  { value: 'name', label: 'Nom (A-Z)' },
-]
+  { value: '', key: 'relevance' },
+  { value: 'recent', key: 'recent' },
+  { value: 'price_asc', key: 'price_asc' },
+  { value: 'price_desc', key: 'price_desc' },
+  { value: 'name', key: 'name' },
+] as const
 
 export function CatalogueFilters({
   categories,
@@ -27,9 +26,12 @@ export function CatalogueFilters({
   categories: Category[]
   brands: Brand[]
 }) {
+  // `next/navigation` volontairement : pathname contient déjà /en si besoin.
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const t = useTranslations('Filters')
+  const tAvailability = useTranslations('Availability')
   const [mobileOpen, setMobileOpen] = useState(false)
   const [search, setSearch] = useState(searchParams.get('q') ?? '')
 
@@ -82,17 +84,17 @@ export function CatalogueFilters({
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Rechercher..."
+          placeholder={t('searchPlaceholder')}
           className="h-11 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm outline-none focus:border-turquoise"
         />
       </form>
 
-      <FilterGroup title="Tri">
+      <FilterGroup title={t('sort')}>
         <div className="flex flex-col gap-1.5">
           {SORTS.map((s) => (
             <RadioRow
               key={s.value}
-              label={s.label}
+              label={t(`sorts.${s.key}`)}
               checked={current.sort === s.value}
               onClick={() => setParam('sort', s.value || null)}
             />
@@ -100,7 +102,7 @@ export function CatalogueFilters({
         </div>
       </FilterGroup>
 
-      <FilterGroup title="Catégories">
+      <FilterGroup title={t('categories')}>
         <div className="flex max-h-64 flex-col gap-1.5 overflow-y-auto pr-1">
           {categories.map((cat) => (
             <RadioRow
@@ -115,7 +117,7 @@ export function CatalogueFilters({
       </FilterGroup>
 
       {brands.length > 0 && (
-        <FilterGroup title="Marques">
+        <FilterGroup title={t('brands')}>
           <div className="flex max-h-56 flex-col gap-1.5 overflow-y-auto pr-1">
             {brands.map((brand) => (
               <RadioRow
@@ -130,14 +132,14 @@ export function CatalogueFilters({
         </FilterGroup>
       )}
 
-      <FilterGroup title="Disponibilité">
+      <FilterGroup title={t('availability')}>
         <div className="flex flex-col gap-1.5">
-          {AVAILABILITY.map((a) => (
+          {AVAILABILITY.map((value) => (
             <RadioRow
-              key={a.value}
-              label={a.label}
-              checked={current.availability === a.value}
-              onClick={() => setParam('availability', a.value)}
+              key={value}
+              label={tAvailability(value)}
+              checked={current.availability === value}
+              onClick={() => setParam('availability', value)}
             />
           ))}
         </div>
@@ -145,7 +147,7 @@ export function CatalogueFilters({
 
       {activeCount > 0 && (
         <Button variant="outline" size="lg2" onClick={reset} className="w-full">
-          <X className="size-4" /> Réinitialiser les filtres
+          <X className="size-4" /> {t('reset')}
         </Button>
       )}
     </div>
@@ -156,7 +158,7 @@ export function CatalogueFilters({
       <div className="mb-4 lg:hidden">
         <Button variant="outline" size="lg2" onClick={() => setMobileOpen((v) => !v)} className="w-full">
           <SlidersHorizontal className="size-4" />
-          Filtres{activeCount > 0 ? ` (${activeCount})` : ''}
+          {activeCount > 0 ? t('filtersCount', { count: activeCount }) : t('filters')}
         </Button>
       </div>
 

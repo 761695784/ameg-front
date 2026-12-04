@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { storageUrl } from '@/lib/api'
 import type { Brand } from '@/lib/types'
 import { SectionHeading } from './section-heading'
@@ -17,9 +18,9 @@ const FALLBACK_BRANDS = [
 
 export function PartnersSection({
   brands,
-  eyebrow = 'Nos partenaires',
-  title = 'Les plus grandes marques mondiales',
-  description = "Nous distribuons des équipements certifiés des leaders internationaux de la cuisine professionnelle.",
+  eyebrow,
+  title,
+  description,
   className,
 }: {
   brands: Brand[]
@@ -28,12 +29,18 @@ export function PartnersSection({
   description?: string
   className?: string
 }) {
+  const t = useTranslations('Partners')
   const hasLogos = brands.length > 0 && brands.some((b) => b.logo)
 
   return (
     <section className={cn('bg-card py-16 md:py-20', className)}>
       <div className="container-ameg">
-        <SectionHeading eyebrow={eyebrow} title={title} description={description} className="mb-10" />
+        <SectionHeading
+          eyebrow={eyebrow ?? t('eyebrow')}
+          title={title ?? t('title')}
+          description={description ?? t('description')}
+          className="mb-10"
+        />
 
         {hasLogos ? (
           <div className="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 lg:grid-cols-4">

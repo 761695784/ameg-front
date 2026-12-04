@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -14,11 +15,11 @@ interface LeadFormProps {
   successMessage?: string
 }
 
-export function LeadForm({
-  variant = 'contact',
-  successTitle = 'Message envoyé',
-  successMessage = "Merci ! Nous vous répondrons dans les plus brefs délais.",
-}: LeadFormProps) {
+export function LeadForm({ variant = 'contact', successTitle, successMessage }: LeadFormProps) {
+  const t = useTranslations('LeadForm')
+  const tFields = useTranslations('Fields')
+  const tCommon = useTranslations('Common')
+  const locale = useLocale()
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -38,6 +39,7 @@ export function LeadForm({
       if (variant === 'etude') {
         // Le backend n'a pas de champs dédiés "surface"/"couverts" : on les intègre
         // proprement dans la description pour que l'admin les voie quand même.
+        // (libellés laissés en français : c'est l'équipe AMEG qui les lit)
         const descriptionParts = [get('message')]
         if (get('surface')) descriptionParts.push(`Surface de la cuisine : ${get('surface')} m²`)
         if (get('covers')) descriptionParts.push(`Nombre de couverts / jour : ${get('covers')}`)
@@ -50,7 +52,7 @@ export function LeadForm({
           city: get('city'),
           establishment_type: get('type'),
           description: descriptionParts.filter(Boolean).join('\n\n'),
-        })
+        }, locale)
       } else {
         await submitContactMessage({
           name: get('name')!,
@@ -58,7 +60,7 @@ export function LeadForm({
           phone: get('phone'),
           subject: get('company') ? `Société : ${get('company')}` : undefined,
           message: get('message')!,
-        })
+        }, locale)
       }
 
       setSubmitted(true)
@@ -66,7 +68,7 @@ export function LeadForm({
       setError(
         err instanceof ApiError
           ? err.message
-          : "Une erreur est survenue lors de l'envoi. Merci de réessayer.",
+          : tCommon('genericError'),
       )
     } finally {
       setLoading(false)
@@ -79,8 +81,8 @@ export function LeadForm({
         <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-turquoise/15 text-turquoise">
           <CheckCircle2 className="size-8" />
         </div>
-        <h2 className="mt-5 font-heading text-2xl font-bold text-navy">{successTitle}</h2>
-        <p className="mt-3 text-muted-foreground">{successMessage}</p>
+        <h2 className="mt-5 font-heading text-2xl font-bold text-navy">{successTitle ?? t('successTitle')}</h2>
+        <p className="mt-3 text-muted-foreground">{successMessage ?? t('successMessage')}</p>
       </div>
     )
   }
@@ -88,22 +90,22 @@ export function LeadForm({
   return (
     <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-card p-6 md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Nom complet" name="name" required />
-        <Field label="Établissement / Société" name="company" required />
-        <Field label="Email" name="email" type="email" required />
-        <Field label="Téléphone" name="phone" type="tel" required />
+        <Field label={tFields('fullName')} name="name" required />
+        <Field label={tFields('company')} name="company" required />
+        <Field label={tFields('email')} name="email" type="email" required />
+        <Field label={tFields('phone')} name="phone" type="tel" required />
         {variant === 'etude' && (
           <>
-            <Field label="Ville" name="city" />
-            <Field label="Type d'établissement" name="type" placeholder="Hôtel, restaurant, boulangerie..." />
-            <Field label="Surface de la cuisine (m²)" name="surface" />
-            <Field label="Nombre de couverts / jour" name="covers" />
+            <Field label={tFields('city')} name="city" />
+            <Field label={t('type')} name="type" placeholder={t('typePlaceholder')} />
+            <Field label={t('surface')} name="surface" />
+            <Field label={t('covers')} name="covers" />
           </>
         )}
       </div>
       <div className="mt-5">
         <Label htmlFor="message" className="mb-2 block">
-          {variant === 'etude' ? 'Décrivez votre projet' : 'Votre message'}{' '}
+          {variant === 'etude' ? t('projectLabel') : t('messageLabel')}{' '}
           <span className="text-orange">*</span>
         </Label>
         <Textarea
@@ -112,9 +114,7 @@ export function LeadForm({
           rows={5}
           required
           placeholder={
-            variant === 'etude'
-              ? 'Vos contraintes, votre planning, votre budget indicatif, vos plans existants...'
-              : 'Comment pouvons-nous vous aider ?'
+            variant === 'etude' ? t('projectPlaceholder') : t('messagePlaceholder')
           }
         />
       </div>
@@ -127,7 +127,7 @@ export function LeadForm({
       )}
 
       <Button type="submit" variant="cta" size="xl" className="mt-6 w-full" disabled={loading}>
-        {loading ? 'Envoi en cours...' : (<>Envoyer <Send className="size-4" /></>)}
+        {loading ? tCommon('sending') : (<>{t('submit')} <Send className="size-4" /></>)}
       </Button>
     </form>
   )

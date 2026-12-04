@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
@@ -40,6 +41,7 @@ export function HeroSection({
   align = 'left',
   priority = false,
 }: HeroSectionProps) {
+  const t = useTranslations('Common')
   return (
     <section className={cn('relative flex w-full items-center overflow-hidden', heights[size])}>
       <Image src={image} alt={imageAlt} fill priority={priority} sizes="100vw" className="object-cover" />
@@ -48,7 +50,7 @@ export function HeroSection({
       <div className="container-ameg relative z-10">
         <div className={cn('max-w-2xl', align === 'center' && 'mx-auto max-w-3xl text-center')}>
           {breadcrumbs && breadcrumbs.length > 0 && (
-            <nav aria-label="Fil d'Ariane" className={cn('mb-5 flex flex-wrap items-center gap-1 text-sm text-white/70', align === 'center' && 'justify-center')}>
+            <nav aria-label={t('breadcrumb')} className={cn('mb-5 flex flex-wrap items-center gap-1 text-sm text-white/70', align === 'center' && 'justify-center')}>
               {breadcrumbs.map((crumb, i) => (
                 <span key={crumb.label} className="inline-flex items-center gap-1">
                   {i > 0 && <ChevronRight className="size-3.5 text-white/40" />}

@@ -1,6 +1,7 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 import { getCategories } from '@/lib/api'
 import { CATEGORY_TAXONOMY, CATEGORY_IMAGES } from '@/lib/site'
 import { SectionHeading } from '@/components/sections/section-heading'
@@ -26,7 +27,9 @@ const FEATURED_SLUGS = [
 ]
 
 export async function CategoriesShowcase() {
-  const live = await getCategories()
+  const locale = await getLocale()
+  const t = await getTranslations('Home.categories')
+  const live = await getCategories(locale)
   const source = live.length > 0 ? live : CATEGORY_TAXONOMY
 
   const featured = FEATURED_SLUGS.map((slug) => source.find((c) => c.slug === slug)).filter(
@@ -38,9 +41,9 @@ export async function CategoriesShowcase() {
     <section className="bg-secondary/40 py-16 md:py-24">
       <div className="container-ameg">
         <SectionHeading
-          eyebrow="Nos univers produits"
-          title="Explorez notre catalogue par catégorie"
-          description="Plus de 16 familles d'équipements pour couvrir l'intégralité de vos besoins en cuisine professionnelle."
+          eyebrow={t('eyebrow')}
+          title={t('title')}
+          description={t('description')}
           className="mb-12"
         />
 
@@ -65,7 +68,7 @@ export async function CategoriesShowcase() {
                   <div className="relative p-6">
                     <h3 className="font-heading text-xl font-bold text-white">{cat.name}</h3>
                     <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-turquoise-foreground/90">
-                      Voir les produits
+                      {t('seeProducts')}
                       <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>

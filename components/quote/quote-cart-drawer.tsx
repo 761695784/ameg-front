@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react'
 import { useQuoteCart } from './quote-cart-provider'
 import { Button } from '@/components/ui/button'
@@ -15,6 +16,8 @@ import {
 
 export function QuoteCartDrawer() {
   const { items, isOpen, setOpen, removeItem, updateQuantity, count } = useQuoteCart()
+  const t = useTranslations('QuoteCart')
+  const tCommon = useTranslations('Common')
 
   return (
     <Sheet open={isOpen} onOpenChange={setOpen}>
@@ -22,7 +25,7 @@ export function QuoteCartDrawer() {
         <SheetHeader className="border-b px-6 py-5">
           <SheetTitle className="flex items-center gap-2 font-heading text-navy">
             <ShoppingCart className="size-5 text-orange" />
-            Panier de devis
+            {t('title')}
             {count > 0 && (
               <span className="rounded-full bg-orange px-2 py-0.5 text-xs font-semibold text-orange-foreground">
                 {count}
@@ -36,12 +39,12 @@ export function QuoteCartDrawer() {
             <div className="flex size-16 items-center justify-center rounded-full bg-muted">
               <ShoppingCart className="size-7 text-muted-foreground" />
             </div>
-            <p className="font-heading text-lg font-semibold text-navy">Votre panier est vide</p>
+            <p className="font-heading text-lg font-semibold text-navy">{t('emptyTitle')}</p>
             <p className="text-sm text-muted-foreground">
-              Ajoutez des produits depuis le catalogue pour constituer votre demande de devis.
+              {t('emptyText')}
             </p>
             <Button variant="outline" size="lg2" onClick={() => setOpen(false)} render={<Link href="/catalogue" />}>
-              Parcourir le catalogue
+              {tCommon('browseCatalogue')}
             </Button>
           </div>
         ) : (
@@ -67,12 +70,14 @@ export function QuoteCartDrawer() {
                       >
                         {item.name}
                       </Link>
-                      <span className="mt-0.5 text-xs text-muted-foreground">Réf. {item.reference}</span>
+                      <span className="mt-0.5 text-xs text-muted-foreground">
+                        {tCommon('reference', { reference: item.reference })}
+                      </span>
                       <div className="mt-2 flex items-center justify-between">
                         <div className="inline-flex items-center rounded-lg border">
                           <button
                             type="button"
-                            aria-label="Diminuer la quantité"
+                            aria-label={tCommon('decreaseQty')}
                             className="flex size-7 items-center justify-center text-muted-foreground hover:text-navy"
                             onClick={() => updateQuantity(item.product_id, item.quantity - 1)}
                           >
@@ -81,7 +86,7 @@ export function QuoteCartDrawer() {
                           <span className="w-8 text-center text-sm font-medium">{item.quantity}</span>
                           <button
                             type="button"
-                            aria-label="Augmenter la quantité"
+                            aria-label={tCommon('increaseQty')}
                             className="flex size-7 items-center justify-center text-muted-foreground hover:text-navy"
                             onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
                           >
@@ -90,7 +95,7 @@ export function QuoteCartDrawer() {
                         </div>
                         <button
                           type="button"
-                          aria-label="Retirer du panier"
+                          aria-label={t('remove')}
                           className="text-muted-foreground hover:text-destructive"
                           onClick={() => removeItem(item.product_id)}
                         >
@@ -110,10 +115,10 @@ export function QuoteCartDrawer() {
                 onClick={() => setOpen(false)}
                 render={<Link href="/devis" />}
               >
-                Finaliser ma demande de devis
+                {t('finalize')}
               </Button>
               <p className="mt-2 text-center text-xs text-muted-foreground">
-                Réponse sous 24h — sans engagement
+                {t('responseTime')}
               </p>
             </SheetFooter>
           </>

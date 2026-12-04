@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { PackageSearch } from 'lucide-react'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
+import type { Locale } from '@/i18n/routing'
 import { HeroSection } from '@/components/sections/hero-section'
 import { CatalogueFilters } from '@/components/catalogue/catalogue-filters'
 import { CataloguePagination } from '@/components/catalogue/catalogue-pagination'
@@ -8,43 +10,52 @@ import { ProductCard } from '@/components/catalogue/product-card'
 import { getBrands, getCategories, getProducts, paginationMeta } from '@/lib/api'
 import { CATEGORY_TAXONOMY } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Catalogue',
-  description:
-    "Parcourez notre catalogue d'équipements de cuisine professionnelle : cuisson, froid, laverie, boulangerie, mobilier inox et plus encore.",
+type Props = {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | undefined>>
+}
+
+export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale: locale as Locale, namespace: 'Catalogue' })
+  return { title: t('metaTitle'), description: t('metaDescription') }
 }
 
 const PER_PAGE = 12
 
-export default async function CataloguePage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>
-}) {
-  const params = await searchParams
-  const page = Number(params.page ?? 1)
+export default async function CataloguePage({ params, searchParams }: Props) {
+  const { locale } = await params
+  setRequestLocale(locale as Locale)
+  const query = await searchParams
+  const page = Number(query.page ?? 1)
+
+  const t = await getTranslations('Catalogue')
+  const tCommon = await getTranslations('Common')
 
   const [liveCategories, brands, result] = await Promise.all([
-    getCategories(),
+    getCategories(locale),
     getBrands(),
-    getProducts({
-      q: params.q,
-      category_id: params.category_id,
-      subcategory_id: params.subcategory_id,
-      brand_id: params.brand_id,
-      availability: params.availability,
-      sort: params.sort,
-      page,
-      per_page: PER_PAGE,
-    }),
+    getProducts(
+      {
+        q: query.q,
+        category_id: query.category_id,
+        subcategory_id: query.subcategory_id,
+        brand_id: query.brand_id,
+        availability: query.availability,
+        sort: query.sort,
+        page,
+        per_page: PER_PAGE,
+      },
+      locale,
+    ),
   ])
 
   const categories = liveCategories.length > 0 ? liveCategories : CATEGORY_TAXONOMY
   const products = result?.data ?? []
   const meta = result ? paginationMeta(result) : null
 
-  const activeCategory = params.category_id
-    ? categories.find((c) => String(c.id) === params.category_id)
+  const activeCategory = query.category_id
+    ? categories.find((c) => String(c.id) === query.category_id)
     : undefined
 
   return (
@@ -53,17 +64,13 @@ export default async function CataloguePage({
         priority
         size="sm"
         image="/images/hero-catalogue.jpg"
-        imageAlt="Catalogue d'équipements de cuisine professionnelle"
-        eyebrow="Catalogue"
-        title={activeCategory ? activeCategory.name : 'Tout notre matériel professionnel'}
-        subtitle={
-          params.q
-            ? `Résultats pour « ${params.q} »`
-            : 'Filtrez par catégorie, marque et disponibilité pour trouver l\'équipement adapté.'
-        }
+        imageAlt={t('heroAlt')}
+        eyebrow={tCommon('catalogue')}
+        title={activeCategory ? activeCategory.name : t('allTitle')}
+        subtitle={query.q ? t('resultsFor', { query: query.q }) : t('subtitle')}
         breadcrumbs={[
-          { label: 'Accueil', href: '/' },
-          { label: 'Catalogue', href: activeCategory ? '/catalogue' : undefined },
+          { label: tCommon('home'), href: '/' },
+          { label: tCommon('catalogue'), href: activeCategory ? '/catalogue' : undefined },
           ...(activeCategory ? [{ label: activeCategory.name }] : []),
         ]}
       />
@@ -79,11 +86,11 @@ export default async function CataloguePage({
               <p className="text-sm text-muted-foreground">
                 {meta ? (
                   <>
-                    <span className="font-semibold text-navy">{meta.total}</span> produit
-                    {meta.total > 1 ? 's' : ''}
+                    <span className="font-semibold text-navy">{meta.total}</span>{' '}
+                    {t('productUnit', { count: meta.total })}
                   </>
                 ) : (
-                  'Chargement...'
+                  t('loading')
                 )}
               </p>
             </div>
@@ -102,7 +109,10 @@ export default async function CataloguePage({
                 )}
               </>
             ) : (
-              <EmptyState connected={result !== null} />
+              <EmptyState
+                title={result !== null ? t('emptyTitle') : t('offlineTitle')}
+                text={result !== null ? t('emptyText') : t('offlineText')}
+              />
             )}
           </div>
         </div>
@@ -111,20 +121,14 @@ export default async function CataloguePage({
   )
 }
 
-function EmptyState({ connected }: { connected: boolean }) {
+function EmptyState({ title, text }: { title: string; text: string }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card py-20 text-center">
       <div className="flex size-14 items-center justify-center rounded-full bg-muted text-muted-foreground">
         <PackageSearch className="size-7" />
       </div>
-      <h2 className="mt-5 font-heading text-lg font-bold text-navy">
-        {connected ? 'Aucun produit trouvé' : 'Catalogue en cours de connexion'}
-      </h2>
-      <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-        {connected
-          ? 'Essayez de modifier ou de réinitialiser vos filtres pour élargir votre recherche.'
-          : "Le catalogue produit sera disponible dès que l'API sera connectée. Vous pouvez déjà nous contacter pour un devis."}
-      </p>
+      <h2 className="mt-5 font-heading text-lg font-bold text-navy">{title}</h2>
+      <p className="mt-2 max-w-sm text-sm text-muted-foreground">{text}</p>
     </div>
   )
 }

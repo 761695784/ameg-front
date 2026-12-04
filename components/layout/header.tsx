@@ -1,9 +1,10 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { Mail, Phone } from 'lucide-react'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { getCategories, getSettings } from '@/lib/api'
 import { CATEGORY_TAXONOMY, resolveSettings, whatsappLink } from '@/lib/site'
 import { HeaderClient } from './header-client'
+import { LanguageSwitcher } from './language-switcher'
 
 // Coordonnées AMEG International — fixes, ne dépendent pas de l'API.
 const AMEG_CONTACT = {
@@ -12,15 +13,14 @@ const AMEG_CONTACT = {
 }
 
 export async function Header() {
-  const [liveCategories, settingsRaw] = await Promise.all([getCategories(), getSettings()])
+  const locale = await getLocale()
+  const t = await getTranslations('Header')
+  const [liveCategories, settingsRaw] = await Promise.all([getCategories(locale), getSettings()])
   const categories = liveCategories.length > 0 ? liveCategories : CATEGORY_TAXONOMY
   const settings = resolveSettings(settingsRaw)
 
   // whatsapp_number reste piloté par l'API (peut changer depuis l'admin plus tard).
-  const wa = whatsappLink(
-    settings.whatsapp_number,
-    "Bonjour AMEG International, je souhaite un renseignement.",
-  )
+  const wa = whatsappLink(settings.whatsapp_number, t('whatsappMessage'))
 
   return (
     <header className="sticky top-0 z-40 w-full">
@@ -34,10 +34,13 @@ export async function Header() {
               href={`mailto:${AMEG_CONTACT.email}`}
               className="inline-flex items-center gap-1.5 hover:text-turquoise"
             >
-              <Mail className="size-3.5" /> {AMEG_CONTACT.email} 
+              <Mail className="size-3.5" /> {AMEG_CONTACT.email}
             </a>
           </div>
-          <p className="text-white/70">Équipements sans Exception en Afrique de l&apos;Ouest</p>
+          <div className="flex items-center gap-5">
+            <p className="hidden text-white/70 lg:block">{t('tagline')}</p>
+            <LanguageSwitcher variant="bar" />
+          </div>
         </div>
       </div>
 
@@ -54,5 +57,3 @@ export async function Header() {
     </header>
   )
 }
-
-export { Link }

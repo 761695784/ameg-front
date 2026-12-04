@@ -1,37 +1,41 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import NextLink from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 import { getSettings } from '@/lib/api'
 import { resolveSettings } from '@/lib/site'
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from '@/components/layout/social-icons'
 
 // Coordonnées AMEG International — fixes, ne dépendent pas de l'API.
+// (l'adresse, traduite, est dans messages → Footer.address)
 const AMEG_CONTACT = {
-  phone: '33 824 77 63 / 77 646 43 41 ',
+  phone: '33 824 77 63 / 77 646 43 41',
   email: 'info@ameginternational.com',
-  address: 'Dakar, POINT E Rue P-170, Sénégal',
 }
 
+// Libellés : messages → Footer.links
 const catalogueLinks = [
-  { href: '/catalogue?category_id=1', label: 'Cuisson professionnelle' },
-  { href: '/catalogue?category_id=2', label: 'Froid professionnel' },
-  { href: '/catalogue?category_id=5', label: 'Boulangerie & Pâtisserie' },
-  { href: '/catalogue?category_id=6', label: 'Laverie & Hygiène' },
-  { href: '/catalogue', label: 'Tout le catalogue' },
-]
+  { href: '/catalogue?category_id=1', key: 'cooking' },
+  { href: '/catalogue?category_id=2', key: 'cold' },
+  { href: '/catalogue?category_id=5', key: 'bakery' },
+  { href: '/catalogue?category_id=6', key: 'laundry' },
+  { href: '/catalogue', key: 'all' },
+] as const
 
 const companyLinks = [
-  { href: '/a-propos', label: 'À propos' },
-  { href: '/services', label: 'Nos services' },
-  { href: '/realisations', label: 'Réalisations' },
-  { href: '/etude-de-projet', label: 'Étude de projet' },
-  { href: '/contact', label: 'Contact' },
-]
+  { href: '/a-propos', key: 'about' },
+  { href: '/services', key: 'services' },
+  { href: '/realisations', key: 'realisations' },
+  { href: '/etude-de-projet', key: 'projectStudy' },
+  { href: '/contact', key: 'contact' },
+] as const
 
 export async function Footer() {
   // On garde getSettings uniquement pour les réseaux sociaux (facebook_url, instagram_url, linkedin_url),
   // qui eux peuvent légitimement changer depuis l'admin plus tard.
   const settings = resolveSettings(await getSettings())
+  const t = await getTranslations('Footer')
 
   return (
     <footer className="bg-navy text-navy-foreground">
@@ -41,8 +45,7 @@ export async function Footer() {
             <Image src="/images/ameg-logo.png" alt="AMEG International" width={150} height={40} className="h-8 w-auto" />
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            Fournisseur de référence en équipements de cuisine professionnelle pour l&apos;hôtellerie et
-            la restauration en Afrique de l&apos;Ouest.
+            {t('description')}
           </p>
           <div className="mt-5 flex items-center gap-3">
             {settings.facebook_url && (
@@ -64,12 +67,12 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Catalogue</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">{t('catalogueTitle')}</h3>
           <ul className="mt-4 flex flex-col gap-2.5">
             {catalogueLinks.map((l) => (
-              <li key={l.label}>
+              <li key={l.key}>
                 <Link href={l.href} className="text-sm text-white/70 hover:text-turquoise">
-                  {l.label}
+                  {t(`links.${l.key}`)}
                 </Link>
               </li>
             ))}
@@ -77,12 +80,12 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Entreprise</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">{t('companyTitle')}</h3>
           <ul className="mt-4 flex flex-col gap-2.5">
             {companyLinks.map((l) => (
-              <li key={l.label}>
+              <li key={l.key}>
                 <Link href={l.href} className="text-sm text-white/70 hover:text-turquoise">
-                  {l.label}
+                  {t(`links.${l.key}`)}
                 </Link>
               </li>
             ))}
@@ -90,11 +93,11 @@ export async function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Contact</h3>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">{t('contactTitle')}</h3>
           <ul className="mt-4 flex flex-col gap-3.5 text-sm text-white/70">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 size-4 shrink-0 text-turquoise" />
-              {AMEG_CONTACT.address}
+              {t('address')}
             </li>
             <li>
               <a href={`tel:${AMEG_CONTACT.phone.replace(/\s+/g, '')}`} className="flex items-center gap-2.5 hover:text-turquoise">
@@ -112,11 +115,12 @@ export async function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-ameg flex flex-col items-center justify-center gap-3 py-5 text-xs text-white/50 sm:flex-row sm:gap-6">
-          <p>© {new Date().getFullYear()} AMEG International. Tous droits réservés.</p>
+          <p>{t('rights', { year: new Date().getFullYear() })}</p>
           <a href="https://majeliconnect.com" target="_blank" rel="noopener noreferrer" className="font-medium text-orange hover:text-orange/80">
-            Site réalisé par Majeli Connect
+            {t('madeBy')}
           </a>
-          <Link href="/admin/login" className="hover:text-turquoise">Espace administrateur</Link>
+          {/* L'admin n'a pas de version anglaise : lien Next.js classique, sans préfixe /en */}
+          <NextLink href="/admin/login" className="hover:text-turquoise">{t('admin')}</NextLink>
         </div>
       </div>
     </footer>

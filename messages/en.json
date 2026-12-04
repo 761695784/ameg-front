@@ -1,0 +1,584 @@
+{
+  "Metadata": {
+    "defaultTitle": "AMEG International — Professional kitchen equipment",
+    "description": "AMEG International equips hotels, restaurants, bakeries and institutional caterers across West Africa. Leading brands, technical expertise, installation and after-sales service. Request your quote.",
+    "ogDescription": "Leading supplier of professional kitchen equipment for the hospitality and food service industry in West Africa.",
+    "twitterDescription": "Professional kitchen equipment for food service professionals."
+  },
+  "Common": {
+    "home": "Home",
+    "catalogue": "Catalogue",
+    "requestQuote": "Request a quote",
+    "projectStudy": "Project study",
+    "browseCatalogue": "Browse the catalogue",
+    "reference": "Ref. {reference}",
+    "priceOnRequest": "Price on request",
+    "breadcrumb": "Breadcrumb",
+    "decreaseQty": "Decrease quantity",
+    "increaseQty": "Increase quantity",
+    "viewImage": "View image {index}",
+    "sending": "Sending...",
+    "genericError": "Something went wrong while sending. Please try again.",
+    "whatsapp": "WhatsApp"
+  },
+  "Fields": {
+    "fullName": "Full name",
+    "company": "Business / Company",
+    "email": "Email",
+    "phone": "Phone",
+    "city": "City"
+  },
+  "Nav": {
+    "home": "Home",
+    "catalogue": "Catalogue",
+    "services": "Services",
+    "realisations": "Projects",
+    "about": "About us",
+    "contact": "Contact"
+  },
+  "Header": {
+    "tagline": "Equipment without Exception across West Africa",
+    "homeAria": "AMEG International home",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "search": "Search",
+    "searchPlaceholder": "Search for a product, a reference, a brand...",
+    "mobileSearchPlaceholder": "Search for equipment...",
+    "closeSearch": "Close search",
+    "whatsappAria": "Contact us on WhatsApp",
+    "cartAria": "Quote basket, {count, plural, one {# item} other {# items}}",
+    "openMenu": "Open menu",
+    "menuTitle": "Navigation menu",
+    "whatsappMessage": "Hello AMEG International, I would like some information."
+  },
+  "LanguageSwitcher": {
+    "label": "Choose language",
+    "fr": "Français",
+    "en": "English"
+  },
+  "MegaMenu": {
+    "footer": "More than 500 products available for your business.",
+    "seeAll": "View the full catalogue"
+  },
+  "Footer": {
+    "description": "Leading supplier of professional kitchen equipment for the hospitality and food service industry in West Africa.",
+    "catalogueTitle": "Catalogue",
+    "companyTitle": "Company",
+    "contactTitle": "Contact",
+    "links": {
+      "cooking": "Professional cooking",
+      "cold": "Professional refrigeration",
+      "bakery": "Bakery & Pastry",
+      "laundry": "Warewashing & Hygiene",
+      "all": "Full catalogue",
+      "about": "About us",
+      "services": "Our services",
+      "realisations": "Projects",
+      "projectStudy": "Project study",
+      "contact": "Contact"
+    },
+    "address": "Dakar, POINT E Rue P-170, Senegal",
+    "rights": "© {year} AMEG International. All rights reserved.",
+    "madeBy": "Website by Majeli Connect",
+    "admin": "Admin area"
+  },
+  "WhatsApp": {
+    "floatingMessage": "Hello AMEG International, I would like some information about your equipment.",
+    "floatingAria": "Chat on WhatsApp"
+  },
+  "Availability": {
+    "en_stock": "In stock",
+    "sur_commande": "Made to order",
+    "rupture": "Out of stock"
+  },
+  "Sectors": {
+    "all": "All sectors",
+    "hotels": "Hotels",
+    "restaurants": "Restaurants",
+    "fast_foods": "Fast food",
+    "boulangeries": "Bakeries",
+    "patisseries": "Pastry shops",
+    "collectivites": "Institutional catering"
+  },
+  "Stats": {
+    "years": "Years of experience",
+    "projects": "Completed projects",
+    "brands": "Partner brands",
+    "countries": "Countries served"
+  },
+  "Testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "They trust us",
+    "items": {
+      "t1": {
+        "quote": "AMEG equipped our central kitchen from A to Z. A thorough study, quality equipment and flawless installation.",
+        "author": "Mariama Diallo",
+        "role": "Director, Hotel Group"
+      },
+      "t2": {
+        "quote": "End-to-end support for our bakery. The ovens they delivered are exactly what we needed.",
+        "author": "Ibrahima Sow",
+        "role": "Bakery Manager"
+      },
+      "t3": {
+        "quote": "Responsive after-sales service and sound advice on professional refrigeration. A partner we can rely on.",
+        "author": "Awa Ndiaye",
+        "role": "Head Chef"
+      }
+    }
+  },
+  "SectorCards": {
+    "hotels": {
+      "label": "Hotels",
+      "description": "Central kitchens, room service, buffets and laundry."
+    },
+    "restaurants": {
+      "label": "Restaurants",
+      "description": "Tailor-made cooking lines, refrigeration and warewashing."
+    },
+    "fast_foods": {
+      "label": "Fast food",
+      "description": "Snacking, grills and high-throughput equipment."
+    },
+    "boulangeries": {
+      "label": "Bakeries & Pastry shops",
+      "description": "Professional ovens, dough mixers and proofing cabinets."
+    },
+    "collectivites": {
+      "label": "Institutional catering",
+      "description": "High-capacity mass catering and hygiene."
+    },
+    "bars": {
+      "label": "Bars & Cafés",
+      "description": "Counters, coffee machines and bar refrigeration."
+    }
+  },
+  "Home": {
+    "hero": {
+      "slide1Alt": "Professional pastry kitchen equipped by AMEG",
+      "slide2Alt": "Professional stainless steel central kitchen",
+      "slide3Alt": "Professional stainless steel cooking line",
+      "title": "Equip your professional kitchen with the best brands",
+      "subtitle": "AMEG International designs, supplies and installs professional kitchen equipment for restaurants, hotels, institutional caterers and bakeries across West Africa.",
+      "ctaCatalogue": "Explore the catalogue",
+      "ctaStudy": "Free project study"
+    },
+    "categories": {
+      "eyebrow": "Our product ranges",
+      "title": "Explore our catalogue by category",
+      "description": "More than 16 equipment families to cover all your professional kitchen needs.",
+      "seeProducts": "View products"
+    },
+    "featured": {
+      "eyebrow": "Selection",
+      "title": "Our flagship equipment",
+      "description": "A selection of the products most requested by professionals.",
+      "all": "Full catalogue"
+    },
+    "whyUs": {
+      "eyebrow": "Why AMEG International",
+      "title": "An equipment partner, not just a supplier",
+      "description": "From studying your plans to commissioning, we support you at every stage of your food service project.",
+      "items": {
+        "study": {
+          "title": "Study & design",
+          "description": "We study your plans and design the optimal layout for your kitchen."
+        },
+        "delivery": {
+          "title": "Delivery & installation",
+          "description": "On-site delivery and installation by our certified technicians throughout the region."
+        },
+        "maintenance": {
+          "title": "Maintenance & after-sales",
+          "description": "Maintenance contracts and spare parts to extend the life of your equipment."
+        },
+        "brands": {
+          "title": "Certified brands",
+          "description": "Only equipment from recognised brands, guaranteed and compliant with standards."
+        },
+        "advice": {
+          "title": "Expert advice",
+          "description": "Advisers specialised in food service guide you towards the right technical choices."
+        },
+        "value": {
+          "title": "Best value for money",
+          "description": "Prices negotiated directly with manufacturers to suit every budget."
+        }
+      }
+    },
+    "sectors": {
+      "eyebrow": "Business sectors",
+      "title": "Solutions for every food business",
+      "description": "We equip every player in hospitality and food service, from food trucks to central kitchens."
+    },
+    "showroom": {
+      "eyebrow": "Our showroom",
+      "title": "Come and try your future equipment",
+      "imageAlt": "AMEG International showroom",
+      "cta": "Book an appointment",
+      "p1": "Discover the leading professional kitchen equipment brands in our showroom: Rational, Unox and many more.",
+      "p2": "Our technical advisers demonstrate the equipment in operation and help you choose the right configuration for your business."
+    }
+  },
+  "CTA": {
+    "title": "Have a project? Let's talk.",
+    "description": "Tell us about your business. Our experts support you from the initial study through to installation."
+  },
+  "FAQ": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions"
+  },
+  "Team": {
+    "eyebrow": "Our team",
+    "title": "Experts at your service",
+    "description": "A multidisciplinary team that understands the realities on the ground and supports you at every step."
+  },
+  "Partners": {
+    "eyebrow": "Our partners",
+    "title": "The world's leading brands",
+    "description": "We distribute certified equipment from the international leaders in professional cooking."
+  },
+  "About": {
+    "metaTitle": "About us",
+    "metaDescription": "Discover AMEG International, a leading supplier of professional kitchen equipment for the hospitality and food service industry in West Africa.",
+    "heroAlt": "Professional kitchen equipped by AMEG International",
+    "eyebrow": "Our company",
+    "title": "Your partner for professional kitchen equipment",
+    "subtitle": "For more than 5 years, AMEG International has supported hospitality and food service professionals with quality equipment and recognised technical expertise.",
+    "mission": {
+      "eyebrow": "Our mission",
+      "title": "Equipping food professionals for the long term",
+      "imageAlt": "Professional cooking line",
+      "bullets": {
+        "b1": "Technical advice from food service specialists",
+        "b2": "Official distribution of certified brands",
+        "b3": "Installation and commissioning by our teams",
+        "b4": "Maintenance contracts and spare parts"
+      },
+      "cta": "Discover our services",
+      "p1": "AMEG International supplies and installs complete professional kitchens. Our approach goes far beyond simply selling equipment: we are an all-round partner who supports you throughout the life of your equipment.",
+      "p2": "Restaurants, hotels, bakeries, institutional caterers or fast food outlets: we tailor every solution to the reality of your business and the constraints of your space."
+    },
+    "values": {
+      "eyebrow": "Our values",
+      "title": "What guides our work every day",
+      "items": {
+        "reliability": {
+          "title": "Reliability",
+          "description": "Durable, guaranteed equipment that meets international standards."
+        },
+        "proximity": {
+          "title": "Close support",
+          "description": "Personal support, from first contact to after-sales, throughout the region."
+        },
+        "excellence": {
+          "title": "Excellence",
+          "description": "Only benchmark brands and uncompromising quality standards."
+        },
+        "custom": {
+          "title": "Tailor-made",
+          "description": "Solutions designed around your business, your space and your budget."
+        }
+      }
+    },
+    "milestones": {
+      "eyebrow": "Our journey",
+      "title": "Key milestones",
+      "items": {
+        "m1": {
+          "title": "AMEG International is founded",
+          "description": "The company is born with the ambition of equipping food service professionals."
+        },
+        "m2": {
+          "title": "Showroom opening",
+          "description": "An exhibition space to showcase equipment in operation."
+        },
+        "m3": {
+          "title": "Manufacturer partnerships",
+          "description": "Official distribution of the world's leading food service brands."
+        },
+        "m4": {
+          "title": "Regional expansion",
+          "description": "Our installation and maintenance services are rolled out in several countries."
+        }
+      }
+    },
+    "team": {
+      "management": {
+        "name": "Senior management",
+        "role": "Strategy & partnerships",
+        "description": "Drives the vision and manufacturer relationships."
+      },
+      "design": {
+        "name": "Design office",
+        "role": "Kitchen design",
+        "description": "Designs your layouts on technical drawings."
+      },
+      "sales": {
+        "name": "Sales team",
+        "role": "Food service advice",
+        "description": "Guides you towards the right equipment."
+      },
+      "technical": {
+        "name": "Technical service",
+        "role": "Installation & after-sales",
+        "description": "Installs and maintains your equipment on site."
+      }
+    }
+  },
+  "Catalogue": {
+    "metaTitle": "Catalogue",
+    "metaDescription": "Browse our catalogue of professional kitchen equipment: cooking, refrigeration, warewashing, bakery, stainless steel furniture and more.",
+    "heroAlt": "Professional kitchen equipment catalogue",
+    "allTitle": "All our professional equipment",
+    "resultsFor": "Results for “{query}”",
+    "subtitle": "Filter by category, brand and availability to find the right equipment.",
+    "productUnit": "{count, plural, one {product} other {products}}",
+    "loading": "Loading...",
+    "emptyTitle": "No products found",
+    "emptyText": "Try changing or resetting your filters to broaden your search.",
+    "offlineTitle": "Catalogue connecting",
+    "offlineText": "The product catalogue will be available as soon as the API is connected. In the meantime, you can contact us for a quote."
+  },
+  "Filters": {
+    "searchPlaceholder": "Search...",
+    "sort": "Sort",
+    "sorts": {
+      "relevance": "Relevance",
+      "recent": "Newest",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "name": "Name (A-Z)"
+    },
+    "categories": "Categories",
+    "brands": "Brands",
+    "availability": "Availability",
+    "reset": "Reset filters",
+    "filters": "Filters",
+    "filtersCount": "Filters ({count})"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page"
+  },
+  "Product": {
+    "metaFallback": "Product",
+    "metaDescription": "{name} — {brand}. Professional kitchen equipment available from AMEG International.",
+    "reference": "Reference: {reference}",
+    "warranty": "Manufacturer's warranty",
+    "delivery": "Delivery & installation",
+    "documents": "Documents",
+    "specs": "Technical specifications",
+    "similarEyebrow": "You may also like",
+    "similarTitle": "Similar products",
+    "waMessage": "Hello, I am interested in the product \"{name}\" (ref. {reference}).",
+    "favorite": "Staff pick",
+    "added": "Added",
+    "quote": "Quote",
+    "addedToQuote": "Added to quote",
+    "addToQuote": "Add to quote"
+  },
+  "QuoteCart": {
+    "title": "Quote basket",
+    "emptyTitle": "Your basket is empty",
+    "emptyText": "Add products from the catalogue to build your quote request.",
+    "finalize": "Complete my quote request",
+    "responseTime": "Reply within 24 hours — no obligation",
+    "remove": "Remove from basket"
+  },
+  "QuoteForm": {
+    "yourDetails": "Your details",
+    "sector": "Business sector",
+    "sectorPlaceholder": "Hotel, restaurant...",
+    "message": "Message / details",
+    "messagePlaceholder": "Describe your project, your constraints, your indicative budget...",
+    "submit": "Send my request",
+    "consent": "By submitting this form, you agree to be contacted by our teams.",
+    "selection": "Your selection ({count})",
+    "clearAll": "Clear all",
+    "noProduct": "No products selected.",
+    "remove": "Remove from quote",
+    "emptyError": "Add at least one product to your selection before sending your request.",
+    "successTitle": "Request sent",
+    "successText": "Thank you! We have received your quote request. Our team will get back to you within 24-48 working hours.",
+    "continue": "Back to the catalogue"
+  },
+  "LeadForm": {
+    "successTitle": "Message sent",
+    "successMessage": "Thank you! We will get back to you as soon as possible.",
+    "type": "Type of business",
+    "typePlaceholder": "Hotel, restaurant, bakery...",
+    "surface": "Kitchen area (m²)",
+    "covers": "Covers per day",
+    "projectLabel": "Describe your project",
+    "messageLabel": "Your message",
+    "projectPlaceholder": "Your constraints, timeline, indicative budget, existing plans...",
+    "messagePlaceholder": "How can we help you?",
+    "submit": "Send"
+  },
+  "Contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Contact AMEG International about your professional kitchen projects: phone, email, WhatsApp and address.",
+    "heroAlt": "Contact AMEG International",
+    "eyebrow": "Contact",
+    "title": "Let's talk about your project",
+    "subtitle": "Our team of experts is here to advise and support you.",
+    "detailsTitle": "Our contact details",
+    "detailsText": "Contact us directly or fill in the form and we will get back to you quickly.",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Opening hours",
+    "hoursValue": "Mon - Fri: 8am - 6pm · Sat: 9am - 1pm",
+    "whatsappCta": "Chat on WhatsApp",
+    "whatsappMessage": "Hello AMEG, I would like some information."
+  },
+  "QuotePage": {
+    "metaTitle": "Request a quote",
+    "metaDescription": "Build your equipment list and receive a personalised quote from AMEG International within 24-48 hours.",
+    "heroAlt": "AMEG quote request",
+    "eyebrow": "Free quote",
+    "title": "Request your personalised quote",
+    "subtitle": "Add your products, enter your details and receive a proposal tailored to your project.",
+    "breadcrumb": "Quote"
+  },
+  "Study": {
+    "metaTitle": "Project study",
+    "metaDescription": "Get a free project study for your professional kitchen layout: analysis, plans, equipment sizing and quote.",
+    "heroAlt": "Professional kitchen project study",
+    "eyebrow": "Tailor-made support",
+    "title": "A free project study",
+    "subtitle": "From idea to working kitchen: our experts design the ideal layout for your business.",
+    "breadcrumb": "Project study",
+    "methodEyebrow": "Our method",
+    "methodTitle": "Support in 4 steps",
+    "steps": {
+      "analysis": {
+        "title": "Needs analysis",
+        "text": "We study your business, your workflows and your regulatory constraints."
+      },
+      "design": {
+        "title": "Design & plans",
+        "text": "Optimised 2D/3D layout and sizing of every piece of equipment."
+      },
+      "quote": {
+        "title": "Quote & installation",
+        "text": "A detailed costed proposal, delivery and commissioning by our teams."
+      },
+      "followup": {
+        "title": "Follow-up & maintenance",
+        "text": "Long-term support with service contracts and responsive after-sales."
+      }
+    },
+    "startEyebrow": "Get started",
+    "startTitle": "Request your free study",
+    "startDescription": "Tell us about your project and we will come back to you with an initial proposal.",
+    "successTitle": "Study request sent",
+    "successMessage": "Thank you! Our design office will contact you to refine your project."
+  },
+  "Realisations": {
+    "metaTitle": "Projects",
+    "metaDescription": "Discover our professional kitchen equipment projects: hotels, restaurants, bakeries, institutional caterers and bars across West Africa.",
+    "heroAlt": "AMEG International projects",
+    "eyebrow": "Our projects",
+    "title": "Turnkey projects, delivered",
+    "subtitle": "Many businesses equipped. Explore our installations by business sector.",
+    "empty": "No projects in this sector yet.",
+    "ctaTitle": "Your project deserves the same care",
+    "ctaDescription": "Entrust us with the study and equipment of your professional kitchen.",
+    "viewProject": "View project",
+    "detailFallbackTitle": "Project",
+    "viewAlt": "{title} — view {index}",
+    "detailCtaTitle": "A similar project?",
+    "detailCtaDescription": "Let's talk about your professional kitchen."
+  },
+  "Services": {
+    "metaTitle": "Our services",
+    "metaDescription": "Project study, kitchen design, delivery, installation, maintenance and after-sales service: AMEG International supports you from A to Z.",
+    "heroAlt": "Installation of professional kitchen equipment",
+    "eyebrow": "Our services",
+    "title": "Complete support, from study to after-sales",
+    "subtitle": "We don't just sell equipment: we design, install and maintain your professional kitchen.",
+    "whatEyebrow": "What we do",
+    "whatTitle": "Services designed for professionals",
+    "whatDescription": "Every service is delivered by teams specialised in the food service trade.",
+    "fallback": {
+      "etude": {
+        "title": "Project study",
+        "description": "Analysis of your needs, your space and your workflows to define the ideal kitchen."
+      },
+      "conception": {
+        "title": "Design & plans",
+        "description": "Technical design and optimised layout of your kitchen on 2D/3D plans."
+      },
+      "livraison": {
+        "title": "Delivery",
+        "description": "On-site delivery of your equipment, on schedule and throughout the region."
+      },
+      "installation": {
+        "title": "Installation & commissioning",
+        "description": "Installation by our certified technicians and full commissioning of your equipment."
+      },
+      "maintenance": {
+        "title": "Maintenance & after-sales",
+        "description": "Preventive and corrective maintenance contracts with genuine spare parts."
+      },
+      "formation": {
+        "title": "Training",
+        "description": "Hands-on training for your teams so they get the most out of your equipment."
+      }
+    },
+    "process": {
+      "eyebrow": "Our method",
+      "title": "How a project unfolds",
+      "description": "A structured approach for results that live up to your expectations.",
+      "steps": {
+        "contact": {
+          "title": "First contact",
+          "description": "You tell us about your project, your business and your constraints."
+        },
+        "study": {
+          "title": "Study & quote",
+          "description": "Our design office designs your kitchen and prepares a detailed quote."
+        },
+        "order": {
+          "title": "Approval & order",
+          "description": "You approve the proposal and we place the equipment order."
+        },
+        "install": {
+          "title": "Delivery & installation",
+          "description": "We deliver and install the equipment, then commission it."
+        },
+        "followup": {
+          "title": "Follow-up & maintenance",
+          "description": "We provide after-sales service and maintenance to keep your kitchen running for years."
+        }
+      }
+    },
+    "faq": {
+      "region": {
+        "question": "Do you work outside your region?",
+        "answer": "Yes, we deliver and install in several West African countries. Contact us to check coverage in your area."
+      },
+      "maintenance": {
+        "question": "Do you offer maintenance contracts?",
+        "answer": "Absolutely. We offer preventive and corrective maintenance contracts tailored to your equipment."
+      },
+      "financing": {
+        "question": "Can I finance my equipment?",
+        "answer": "We look at the best options for your budget with you. Talk to our advisers when you request a quote."
+      },
+      "warranty": {
+        "question": "Is the equipment guaranteed?",
+        "answer": "All our equipment is covered by the manufacturer's warranty. The duration depends on the brand and the product."
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved.",
+    "back": "Back to home",
+    "catalogue": "View the catalogue"
+  }
+}

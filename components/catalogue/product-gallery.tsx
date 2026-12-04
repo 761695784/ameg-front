@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import type { ProductImage } from '@/lib/types'
 import { storageUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
@@ -21,6 +22,7 @@ export function ProductGallery({
       : [{ src: FALLBACK, alt: name }]
 
   const [active, setActive] = useState(0)
+  const t = useTranslations('Common')
 
   return (
     <div className="flex flex-col gap-4">
@@ -42,7 +44,7 @@ export function ProductGallery({
               key={i}
               type="button"
               onClick={() => setActive(i)}
-              aria-label={`Voir l'image ${i + 1}`}
+              aria-label={t('viewImage', { index: i + 1 })}
               className={cn(
                 'relative aspect-square overflow-hidden rounded-lg border-2 bg-card transition-colors',
                 i === active ? 'border-turquoise' : 'border-border hover:border-navy/40',

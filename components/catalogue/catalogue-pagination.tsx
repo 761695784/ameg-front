@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 
 export function CataloguePagination({
@@ -14,6 +15,7 @@ export function CataloguePagination({
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const t = useTranslations('Pagination')
 
   if (lastPage <= 1) return null
 
@@ -30,12 +32,12 @@ export function CataloguePagination({
   )
 
   return (
-    <nav className="mt-10 flex items-center justify-center gap-1.5" aria-label="Pagination">
+    <nav className="mt-10 flex items-center justify-center gap-1.5" aria-label={t('label')}>
       <button
         type="button"
         onClick={() => goTo(currentPage - 1)}
         disabled={currentPage <= 1}
-        aria-label="Page précédente"
+        aria-label={t('previous')}
         className="flex size-9 items-center justify-center rounded-lg border border-border text-navy transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40"
       >
         <ChevronLeft className="size-4" />
@@ -68,7 +70,7 @@ export function CataloguePagination({
         type="button"
         onClick={() => goTo(currentPage + 1)}
         disabled={currentPage >= lastPage}
-        aria-label="Page suivante"
+        aria-label={t('next')}
         className="flex size-9 items-center justify-center rounded-lg border border-border text-navy transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-40"
       >
         <ChevronRight className="size-4" />

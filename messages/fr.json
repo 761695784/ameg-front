@@ -1,0 +1,584 @@
+{
+  "Metadata": {
+    "defaultTitle": "AMEG International — Équipements de cuisine professionnelle",
+    "description": "AMEG International équipe hôtels, restaurants, boulangeries et collectivités en Afrique de l'Ouest. Grandes marques, expertise technique, installation et SAV. Demandez votre devis.",
+    "ogDescription": "Fournisseur de référence en équipements de cuisine professionnelle pour l'hôtellerie et la restauration en Afrique de l'Ouest.",
+    "twitterDescription": "Équipements de cuisine professionnelle pour les professionnels."
+  },
+  "Common": {
+    "home": "Accueil",
+    "catalogue": "Catalogue",
+    "requestQuote": "Demander un devis",
+    "projectStudy": "Étude de projet",
+    "browseCatalogue": "Parcourir le catalogue",
+    "reference": "Réf. {reference}",
+    "priceOnRequest": "Prix sur demande",
+    "breadcrumb": "Fil d'Ariane",
+    "decreaseQty": "Diminuer la quantité",
+    "increaseQty": "Augmenter la quantité",
+    "viewImage": "Voir l'image {index}",
+    "sending": "Envoi en cours...",
+    "genericError": "Une erreur est survenue lors de l'envoi. Merci de réessayer.",
+    "whatsapp": "WhatsApp"
+  },
+  "Fields": {
+    "fullName": "Nom complet",
+    "company": "Établissement / Société",
+    "email": "Email",
+    "phone": "Téléphone",
+    "city": "Ville"
+  },
+  "Nav": {
+    "home": "Accueil",
+    "catalogue": "Catalogue",
+    "services": "Services",
+    "realisations": "Réalisations",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "Header": {
+    "tagline": "Équipements sans Exception en Afrique de l'Ouest",
+    "homeAria": "Accueil AMEG International",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "search": "Rechercher",
+    "searchPlaceholder": "Rechercher un produit, une référence, une marque...",
+    "mobileSearchPlaceholder": "Rechercher un équipement...",
+    "closeSearch": "Fermer la recherche",
+    "whatsappAria": "Contacter sur WhatsApp",
+    "cartAria": "Panier de devis, {count, plural, one {# article} other {# articles}}",
+    "openMenu": "Ouvrir le menu",
+    "menuTitle": "Menu de navigation",
+    "whatsappMessage": "Bonjour AMEG International, je souhaite un renseignement."
+  },
+  "LanguageSwitcher": {
+    "label": "Choisir la langue",
+    "fr": "Français",
+    "en": "English"
+  },
+  "MegaMenu": {
+    "footer": "Plus de 500 références disponibles pour votre établissement.",
+    "seeAll": "Voir tout le catalogue"
+  },
+  "Footer": {
+    "description": "Fournisseur de référence en équipements de cuisine professionnelle pour l'hôtellerie et la restauration en Afrique de l'Ouest.",
+    "catalogueTitle": "Catalogue",
+    "companyTitle": "Entreprise",
+    "contactTitle": "Contact",
+    "links": {
+      "cooking": "Cuisson professionnelle",
+      "cold": "Froid professionnel",
+      "bakery": "Boulangerie & Pâtisserie",
+      "laundry": "Laverie & Hygiène",
+      "all": "Tout le catalogue",
+      "about": "À propos",
+      "services": "Nos services",
+      "realisations": "Réalisations",
+      "projectStudy": "Étude de projet",
+      "contact": "Contact"
+    },
+    "address": "Dakar, POINT E Rue P-170, Sénégal",
+    "rights": "© {year} AMEG International. Tous droits réservés.",
+    "madeBy": "Site réalisé par Majeli Connect",
+    "admin": "Espace administrateur"
+  },
+  "WhatsApp": {
+    "floatingMessage": "Bonjour AMEG International, je souhaite un renseignement sur vos équipements.",
+    "floatingAria": "Discuter sur WhatsApp"
+  },
+  "Availability": {
+    "en_stock": "En stock",
+    "sur_commande": "Sur commande",
+    "rupture": "Rupture"
+  },
+  "Sectors": {
+    "all": "Tous les secteurs",
+    "hotels": "Hôtels",
+    "restaurants": "Restaurants",
+    "fast_foods": "Fast-foods",
+    "boulangeries": "Boulangeries",
+    "patisseries": "Pâtisseries",
+    "collectivites": "Collectivités"
+  },
+  "Stats": {
+    "years": "Années d'expérience",
+    "projects": "Projets réalisés",
+    "brands": "Marques partenaires",
+    "countries": "Pays desservis"
+  },
+  "Testimonials": {
+    "eyebrow": "Témoignages",
+    "title": "Ils nous font confiance",
+    "items": {
+      "t1": {
+        "quote": "AMEG a équipé notre cuisine centrale de A à Z. Étude sérieuse, matériel de qualité et installation impeccable.",
+        "author": "Mariama Diallo",
+        "role": "Directrice, Groupe Hôtelier"
+      },
+      "t2": {
+        "quote": "Un accompagnement de bout en bout pour notre boulangerie. Les fours livrés sont exactement ce qu'il nous fallait.",
+        "author": "Ibrahima Sow",
+        "role": "Gérant Boulangerie"
+      },
+      "t3": {
+        "quote": "Réactifs sur le SAV et de bon conseil sur le froid professionnel. Un partenaire de confiance.",
+        "author": "Awa Ndiaye",
+        "role": "Cheffe de cuisine"
+      }
+    }
+  },
+  "SectorCards": {
+    "hotels": {
+      "label": "Hôtels",
+      "description": "Cuisines centrales, room service, buffets et blanchisserie."
+    },
+    "restaurants": {
+      "label": "Restaurants",
+      "description": "Lignes de cuisson, froid et laverie sur-mesure."
+    },
+    "fast_foods": {
+      "label": "Fast-foods",
+      "description": "Snacking, grills et équipements haute cadence."
+    },
+    "boulangeries": {
+      "label": "Boulangeries & Pâtisseries",
+      "description": "Fours, pétrins et chambres de pousse professionnels."
+    },
+    "collectivites": {
+      "label": "Collectivités",
+      "description": "Restauration collective haute capacité et hygiène."
+    },
+    "bars": {
+      "label": "Bars & Cafés",
+      "description": "Comptoirs, machines à café et réfrigération de bar."
+    }
+  },
+  "Home": {
+    "hero": {
+      "slide1Alt": "Laboratoire de pâtisserie professionnel équipé par AMEG",
+      "slide2Alt": "Cuisine centrale professionnelle en inox",
+      "slide3Alt": "Ligne de cuisson professionnelle en acier inoxydable",
+      "title": "Équipez votre cuisine professionnelle avec les meilleures marques",
+      "subtitle": "AMEG International conçoit, fournit et installe des équipements de cuisine professionnelle pour les restaurants, hôtels, collectivités et boulangeries en Afrique de l'Ouest.",
+      "ctaCatalogue": "Découvrir le catalogue",
+      "ctaStudy": "Étude de projet gratuite"
+    },
+    "categories": {
+      "eyebrow": "Nos univers produits",
+      "title": "Explorez notre catalogue par catégorie",
+      "description": "Plus de 16 familles d'équipements pour couvrir l'intégralité de vos besoins en cuisine professionnelle.",
+      "seeProducts": "Voir les produits"
+    },
+    "featured": {
+      "eyebrow": "Sélection",
+      "title": "Nos équipements phares",
+      "description": "Une sélection des produits les plus demandés par les professionnels.",
+      "all": "Tout le catalogue"
+    },
+    "whyUs": {
+      "eyebrow": "Pourquoi AMEG International",
+      "title": "Un partenaire d'équipement, pas seulement un fournisseur",
+      "description": "De l'étude de vos plans à la mise en service, nous vous accompagnons à chaque étape de votre projet CHR.",
+      "items": {
+        "study": {
+          "title": "Étude & conception",
+          "description": "Nous étudions vos plans et concevons l'implantation optimale de votre cuisine."
+        },
+        "delivery": {
+          "title": "Livraison & installation",
+          "description": "Livraison sur site et installation par nos techniciens certifiés partout en région."
+        },
+        "maintenance": {
+          "title": "Maintenance & SAV",
+          "description": "Contrats de maintenance et pièces détachées pour prolonger la vie de vos équipements."
+        },
+        "brands": {
+          "title": "Marques certifiées",
+          "description": "Uniquement des équipements de marques reconnues, garantis et conformes aux normes."
+        },
+        "advice": {
+          "title": "Conseil expert",
+          "description": "Des conseillers spécialisés CHR vous guident vers les bons choix techniques."
+        },
+        "value": {
+          "title": "Meilleur rapport qualité-prix",
+          "description": "Des tarifs négociés directement auprès des fabricants pour tous les budgets."
+        }
+      }
+    },
+    "sectors": {
+      "eyebrow": "Secteurs d'activité",
+      "title": "Des solutions pour chaque métier de bouche",
+      "description": "Nous équipons tous les acteurs de l'hôtellerie et de la restauration, du food-truck à la cuisine centrale."
+    },
+    "showroom": {
+      "eyebrow": "Notre showroom",
+      "title": "Venez tester vos futurs équipements",
+      "imageAlt": "Showroom AMEG International",
+      "cta": "Prendre rendez-vous",
+      "p1": "Découvrez dans notre espace d'exposition les plus grandes marques de matériel de cuisine professionnelle : Rational, Unox, et bien d'autres.",
+      "p2": "Nos conseillers techniques vous présentent les équipements en fonctionnement et vous aident à choisir la configuration adaptée à votre activité."
+    }
+  },
+  "CTA": {
+    "title": "Vous avez un projet ? Discutons-en.",
+    "description": "Parlez-nous de votre établissement. Nos experts vous accompagnent de l'étude à l'installation."
+  },
+  "FAQ": {
+    "eyebrow": "FAQ",
+    "title": "Questions fréquentes"
+  },
+  "Team": {
+    "eyebrow": "Notre équipe",
+    "title": "Des experts à votre service",
+    "description": "Une équipe pluridisciplinaire qui connaît les contraintes du terrain et vous accompagne à chaque étape."
+  },
+  "Partners": {
+    "eyebrow": "Nos partenaires",
+    "title": "Les plus grandes marques mondiales",
+    "description": "Nous distribuons des équipements certifiés des leaders internationaux de la cuisine professionnelle."
+  },
+  "About": {
+    "metaTitle": "À propos",
+    "metaDescription": "Découvrez AMEG International, fournisseur de référence en équipements de cuisine professionnelle pour l'hôtellerie et la restauration en Afrique de l'Ouest.",
+    "heroAlt": "Cuisine professionnelle équipée par AMEG International",
+    "eyebrow": "Notre entreprise",
+    "title": "Votre partenaire en équipement de cuisine professionnelle",
+    "subtitle": "Depuis plus de 5 ans, AMEG International accompagne les professionnels de l'hôtellerie et de la restauration avec des équipements de qualité et une expertise technique reconnue.",
+    "mission": {
+      "eyebrow": "Notre mission",
+      "title": "Équiper durablement les professionnels des métiers de bouche",
+      "imageAlt": "Ligne de cuisson professionnelle",
+      "bullets": {
+        "b1": "Conseil technique par des spécialistes du secteur CHR",
+        "b2": "Distribution officielle de marques certifiées",
+        "b3": "Installation et mise en service par nos équipes",
+        "b4": "Contrats de maintenance et pièces détachées"
+      },
+      "cta": "Découvrir nos services",
+      "p1": "AMEG International fournit et installe des cuisines professionnelles complètes. Notre approche va bien au-delà de la simple vente de matériel : nous sommes un partenaire global qui vous accompagne sur toute la durée de vie de vos équipements.",
+      "p2": "Restaurants, hôtels, boulangeries, collectivités ou fast-foods : nous adaptons chaque solution à la réalité de votre activité et aux contraintes de votre espace."
+    },
+    "values": {
+      "eyebrow": "Nos valeurs",
+      "title": "Ce qui guide notre travail au quotidien",
+      "items": {
+        "reliability": {
+          "title": "Fiabilité",
+          "description": "Des équipements durables, garantis et conformes aux normes internationales."
+        },
+        "proximity": {
+          "title": "Proximité",
+          "description": "Un accompagnement humain, du premier contact au SAV, partout en région."
+        },
+        "excellence": {
+          "title": "Excellence",
+          "description": "Uniquement des marques de référence et une exigence de qualité sans compromis."
+        },
+        "custom": {
+          "title": "Sur-mesure",
+          "description": "Des solutions pensées pour votre activité, votre espace et votre budget."
+        }
+      }
+    },
+    "milestones": {
+      "eyebrow": "Notre parcours",
+      "title": "Les grandes étapes",
+      "items": {
+        "m1": {
+          "title": "Création d'AMEG International",
+          "description": "Naissance de l'entreprise avec l'ambition d'équiper les professionnels de la restauration."
+        },
+        "m2": {
+          "title": "Ouverture du showroom",
+          "description": "Un espace d'exposition pour présenter les équipements en fonctionnement."
+        },
+        "m3": {
+          "title": "Partenariats constructeurs",
+          "description": "Distribution officielle des plus grandes marques mondiales du secteur CHR."
+        },
+        "m4": {
+          "title": "Expansion régionale",
+          "description": "Déploiement de nos services d'installation et de maintenance dans plusieurs pays."
+        }
+      }
+    },
+    "team": {
+      "management": {
+        "name": "Direction générale",
+        "role": "Stratégie & partenariats",
+        "description": "Pilote la vision et les relations constructeurs."
+      },
+      "design": {
+        "name": "Bureau d'études",
+        "role": "Conception de cuisines",
+        "description": "Conçoit vos implantations sur plans techniques."
+      },
+      "sales": {
+        "name": "Équipe commerciale",
+        "role": "Conseil CHR",
+        "description": "Vous oriente vers les bons équipements."
+      },
+      "technical": {
+        "name": "Service technique",
+        "role": "Installation & SAV",
+        "description": "Installe et maintient vos équipements sur site."
+      }
+    }
+  },
+  "Catalogue": {
+    "metaTitle": "Catalogue",
+    "metaDescription": "Parcourez notre catalogue d'équipements de cuisine professionnelle : cuisson, froid, laverie, boulangerie, mobilier inox et plus encore.",
+    "heroAlt": "Catalogue d'équipements de cuisine professionnelle",
+    "allTitle": "Tout notre matériel professionnel",
+    "resultsFor": "Résultats pour « {query} »",
+    "subtitle": "Filtrez par catégorie, marque et disponibilité pour trouver l'équipement adapté.",
+    "productUnit": "{count, plural, one {produit} other {produits}}",
+    "loading": "Chargement...",
+    "emptyTitle": "Aucun produit trouvé",
+    "emptyText": "Essayez de modifier ou de réinitialiser vos filtres pour élargir votre recherche.",
+    "offlineTitle": "Catalogue en cours de connexion",
+    "offlineText": "Le catalogue produit sera disponible dès que l'API sera connectée. Vous pouvez déjà nous contacter pour un devis."
+  },
+  "Filters": {
+    "searchPlaceholder": "Rechercher...",
+    "sort": "Tri",
+    "sorts": {
+      "relevance": "Pertinence",
+      "recent": "Plus récents",
+      "price_asc": "Prix croissant",
+      "price_desc": "Prix décroissant",
+      "name": "Nom (A-Z)"
+    },
+    "categories": "Catégories",
+    "brands": "Marques",
+    "availability": "Disponibilité",
+    "reset": "Réinitialiser les filtres",
+    "filters": "Filtres",
+    "filtersCount": "Filtres ({count})"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "previous": "Page précédente",
+    "next": "Page suivante"
+  },
+  "Product": {
+    "metaFallback": "Produit",
+    "metaDescription": "{name} — {brand}. Équipement de cuisine professionnelle disponible chez AMEG International.",
+    "reference": "Référence : {reference}",
+    "warranty": "Produit garanti constructeur",
+    "delivery": "Livraison & installation",
+    "documents": "Documents",
+    "specs": "Caractéristiques techniques",
+    "similarEyebrow": "À découvrir",
+    "similarTitle": "Produits similaires",
+    "waMessage": "Bonjour, je suis intéressé par le produit \"{name}\" (réf. {reference}).",
+    "favorite": "Coup de cœur",
+    "added": "Ajouté",
+    "quote": "Devis",
+    "addedToQuote": "Ajouté au devis",
+    "addToQuote": "Ajouter au devis"
+  },
+  "QuoteCart": {
+    "title": "Panier de devis",
+    "emptyTitle": "Votre panier est vide",
+    "emptyText": "Ajoutez des produits depuis le catalogue pour constituer votre demande de devis.",
+    "finalize": "Finaliser ma demande de devis",
+    "responseTime": "Réponse sous 24h — sans engagement",
+    "remove": "Retirer du panier"
+  },
+  "QuoteForm": {
+    "yourDetails": "Vos coordonnées",
+    "sector": "Secteur d'activité",
+    "sectorPlaceholder": "Hôtel, restaurant...",
+    "message": "Message / précisions",
+    "messagePlaceholder": "Décrivez votre projet, vos contraintes, votre budget indicatif...",
+    "submit": "Envoyer ma demande",
+    "consent": "En envoyant ce formulaire, vous acceptez d'être recontacté par nos équipes.",
+    "selection": "Votre sélection ({count})",
+    "clearAll": "Tout vider",
+    "noProduct": "Aucun produit sélectionné.",
+    "remove": "Retirer du devis",
+    "emptyError": "Ajoutez au moins un produit à votre sélection avant d'envoyer la demande.",
+    "successTitle": "Demande envoyée",
+    "successText": "Merci ! Votre demande de devis a bien été reçue. Notre équipe vous recontacte sous 24-48h ouvrées.",
+    "continue": "Continuer vers le catalogue"
+  },
+  "LeadForm": {
+    "successTitle": "Message envoyé",
+    "successMessage": "Merci ! Nous vous répondrons dans les plus brefs délais.",
+    "type": "Type d'établissement",
+    "typePlaceholder": "Hôtel, restaurant, boulangerie...",
+    "surface": "Surface de la cuisine (m²)",
+    "covers": "Nombre de couverts / jour",
+    "projectLabel": "Décrivez votre projet",
+    "messageLabel": "Votre message",
+    "projectPlaceholder": "Vos contraintes, votre planning, votre budget indicatif, vos plans existants...",
+    "messagePlaceholder": "Comment pouvons-nous vous aider ?",
+    "submit": "Envoyer"
+  },
+  "Contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Contactez AMEG International pour vos projets de cuisine professionnelle : téléphone, email, WhatsApp et adresse.",
+    "heroAlt": "Contactez AMEG International",
+    "eyebrow": "Contact",
+    "title": "Parlons de votre projet",
+    "subtitle": "Notre équipe d'experts est à votre écoute pour vous conseiller et vous accompagner.",
+    "detailsTitle": "Nos coordonnées",
+    "detailsText": "Contactez-nous directement ou remplissez le formulaire, nous vous répondrons rapidement.",
+    "phone": "Téléphone",
+    "email": "Email",
+    "address": "Adresse",
+    "hours": "Horaires",
+    "hoursValue": "Lun - Ven : 8h - 18h · Sam : 9h - 13h",
+    "whatsappCta": "Discuter sur WhatsApp",
+    "whatsappMessage": "Bonjour AMEG, je souhaite un renseignement."
+  },
+  "QuotePage": {
+    "metaTitle": "Demander un devis",
+    "metaDescription": "Constituez votre liste d'équipements et recevez un devis personnalisé sous 24-48h de la part d'AMEG International.",
+    "heroAlt": "Demande de devis AMEG",
+    "eyebrow": "Devis gratuit",
+    "title": "Demandez votre devis personnalisé",
+    "subtitle": "Ajoutez vos produits, renseignez vos coordonnées et recevez une proposition adaptée à votre projet.",
+    "breadcrumb": "Devis"
+  },
+  "Study": {
+    "metaTitle": "Étude de projet",
+    "metaDescription": "Bénéficiez d'une étude de projet gratuite pour l'aménagement de votre cuisine professionnelle : analyse, plans, dimensionnement et devis.",
+    "heroAlt": "Étude de projet de cuisine professionnelle",
+    "eyebrow": "Accompagnement sur-mesure",
+    "title": "Une étude de projet gratuite",
+    "subtitle": "De l'idée à la cuisine opérationnelle : nos experts conçoivent l'aménagement idéal pour votre établissement.",
+    "breadcrumb": "Étude de projet",
+    "methodEyebrow": "Notre méthode",
+    "methodTitle": "Un accompagnement en 4 étapes",
+    "steps": {
+      "analysis": {
+        "title": "Analyse des besoins",
+        "text": "Nous étudions votre activité, vos flux et vos contraintes réglementaires."
+      },
+      "design": {
+        "title": "Conception & plans",
+        "text": "Implantation optimisée en 2D/3D et dimensionnement de chaque équipement."
+      },
+      "quote": {
+        "title": "Devis & installation",
+        "text": "Proposition chiffrée détaillée, livraison et mise en service par nos équipes."
+      },
+      "followup": {
+        "title": "Suivi & maintenance",
+        "text": "Accompagnement dans la durée avec contrats d'entretien et SAV réactif."
+      }
+    },
+    "startEyebrow": "Démarrer",
+    "startTitle": "Demandez votre étude gratuite",
+    "startDescription": "Renseignez les caractéristiques de votre projet, nous revenons vers vous avec une première proposition.",
+    "successTitle": "Demande d'étude envoyée",
+    "successMessage": "Merci ! Notre bureau d'études vous recontacte pour affiner votre projet."
+  },
+  "Realisations": {
+    "metaTitle": "Réalisations",
+    "metaDescription": "Découvrez nos projets d'équipement de cuisines professionnelles : hôtels, restaurants, boulangeries, collectivités et bars en Afrique de l'Ouest.",
+    "heroAlt": "Réalisations AMEG International",
+    "eyebrow": "Nos réalisations",
+    "title": "Des projets livrés clés en main",
+    "subtitle": "Plusieurs établissements équipés. Explorez nos installations par secteur d'activité.",
+    "empty": "Aucune réalisation dans ce secteur pour le moment.",
+    "ctaTitle": "Votre projet mérite le même soin",
+    "ctaDescription": "Confiez-nous l'étude et l'équipement de votre cuisine professionnelle.",
+    "viewProject": "Voir le projet",
+    "detailFallbackTitle": "Réalisation",
+    "viewAlt": "{title} — vue {index}",
+    "detailCtaTitle": "Un projet similaire ?",
+    "detailCtaDescription": "Parlons de votre cuisine professionnelle."
+  },
+  "Services": {
+    "metaTitle": "Nos services",
+    "metaDescription": "Étude de projet, conception de cuisine, livraison, installation, maintenance et SAV : AMEG International vous accompagne de A à Z.",
+    "heroAlt": "Installation d'équipements de cuisine professionnelle",
+    "eyebrow": "Nos services",
+    "title": "Un accompagnement complet, de l'étude au SAV",
+    "subtitle": "Nous ne vendons pas seulement du matériel : nous concevons, installons et maintenons votre cuisine professionnelle.",
+    "whatEyebrow": "Ce que nous faisons",
+    "whatTitle": "Des prestations pensées pour les professionnels",
+    "whatDescription": "Chaque service est assuré par des équipes spécialisées dans les métiers de la restauration.",
+    "fallback": {
+      "etude": {
+        "title": "Étude de projet",
+        "description": "Analyse de vos besoins, de votre espace et de vos flux pour définir la cuisine idéale."
+      },
+      "conception": {
+        "title": "Conception & plans",
+        "description": "Conception technique et implantation optimisée de votre cuisine sur plans 2D/3D."
+      },
+      "livraison": {
+        "title": "Livraison",
+        "description": "Livraison de vos équipements sur site, dans les délais convenus et partout en région."
+      },
+      "installation": {
+        "title": "Installation & mise en service",
+        "description": "Installation par nos techniciens certifiés et mise en service complète des équipements."
+      },
+      "maintenance": {
+        "title": "Maintenance & SAV",
+        "description": "Contrats de maintenance préventive et curative, avec pièces détachées d'origine."
+      },
+      "formation": {
+        "title": "Formation",
+        "description": "Prise en main de vos équipements par vos équipes pour une utilisation optimale."
+      }
+    },
+    "process": {
+      "eyebrow": "Notre méthode",
+      "title": "Comment se déroule un projet",
+      "description": "Une démarche structurée pour un résultat à la hauteur de vos attentes.",
+      "steps": {
+        "contact": {
+          "title": "Prise de contact",
+          "description": "Vous nous exposez votre projet, votre activité et vos contraintes."
+        },
+        "study": {
+          "title": "Étude & devis",
+          "description": "Notre bureau d'études conçoit votre cuisine et établit un devis détaillé."
+        },
+        "order": {
+          "title": "Validation & commande",
+          "description": "Vous validez la proposition et nous lançons la commande des équipements."
+        },
+        "install": {
+          "title": "Livraison & installation",
+          "description": "Nous livrons et installons le matériel, puis effectuons la mise en service."
+        },
+        "followup": {
+          "title": "Suivi & maintenance",
+          "description": "Nous assurons le SAV et la maintenance pour la pérennité de votre cuisine."
+        }
+      }
+    },
+    "faq": {
+      "region": {
+        "question": "Intervenez-vous en dehors de votre région ?",
+        "answer": "Oui, nous livrons et installons dans plusieurs pays d'Afrique de l'Ouest. Contactez-nous pour vérifier la couverture de votre zone."
+      },
+      "maintenance": {
+        "question": "Proposez-vous des contrats de maintenance ?",
+        "answer": "Absolument. Nous proposons des contrats de maintenance préventive et curative adaptés à votre parc d'équipements."
+      },
+      "financing": {
+        "question": "Puis-je financer mon équipement ?",
+        "answer": "Nous étudions avec vous les meilleures solutions selon votre budget. Parlez-en à nos conseillers lors de votre demande de devis."
+      },
+      "warranty": {
+        "question": "Les équipements sont-ils garantis ?",
+        "answer": "Tous nos équipements sont garantis par les fabricants. La durée dépend de la marque et du produit."
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "text": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil",
+    "catalogue": "Voir le catalogue"
+  }
+}

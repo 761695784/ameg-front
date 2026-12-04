@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import {
   Accordion,
   AccordionContent,
@@ -13,8 +14,8 @@ export interface FaqItem {
 }
 
 export function FAQSection({
-  eyebrow = 'FAQ',
-  title = 'Questions fréquentes',
+  eyebrow,
+  title,
   description,
   items,
   className,
@@ -25,10 +26,11 @@ export function FAQSection({
   items: FaqItem[]
   className?: string
 }) {
+  const t = useTranslations('FAQ')
   return (
     <section className={cn('bg-background py-16 md:py-24', className)}>
       <div className="container-ameg max-w-3xl">
-        <SectionHeading eyebrow={eyebrow} title={title} description={description} className="mb-10" />
+        <SectionHeading eyebrow={eyebrow ?? t('eyebrow')} title={title ?? t('title')} description={description} className="mb-10" />
         <Accordion className="flex flex-col gap-3">
           {items.map((item, i) => (
             <AccordionItem

@@ -1,18 +1,21 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { SECTOR_CARDS } from '@/lib/site'
 import { SectionHeading } from '@/components/sections/section-heading'
 import { Reveal } from '@/components/ui/reveal'
 
 export function SectorsSection() {
+  const t = useTranslations('Home.sectors')
+  const tCards = useTranslations('SectorCards')
   return (
     <section className="bg-navy py-16 md:py-24">
       <div className="container-ameg">
         <SectionHeading
           variant="dark"
-          eyebrow="Secteurs d'activité"
-          title="Des solutions pour chaque métier de bouche"
-          description="Nous équipons tous les acteurs de l'hôtellerie et de la restauration, du food-truck à la cuisine centrale."
+          eyebrow={t('eyebrow')}
+          title={t('title')}
+          description={t('description')}
           className="mb-12"
         />
 
@@ -26,15 +29,15 @@ export function SectorsSection() {
                 <div className="relative size-24 shrink-0 overflow-hidden rounded-xl">
                   <Image
                     src={sector.image || "/placeholder.svg"}
-                    alt={sector.label}
+                    alt={tCards(`${sector.key}.label`)}
                     fill
                     sizes="96px"
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <h3 className="font-heading text-lg font-bold text-white">{sector.label}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-white/60">{sector.description}</p>
+                  <h3 className="font-heading text-lg font-bold text-white">{tCards(`${sector.key}.label`)}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-white/60">{tCards(`${sector.key}.description`)}</p>
                 </div>
               </Link>
             </Reveal>
